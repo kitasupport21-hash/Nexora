@@ -1,0 +1,93 @@
+name: Nexora code checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Check JavaScript syntax
+        run: |
+          node --check app.js
+          node --check portal.js
+          node --check demos.js
+      - name: Validate HTML structure and local links
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urlsplit, unquote
+          import sys
+
+          pages = ["index.html", "portal.html", "demos.html", "privacy.html", "terms.html"]
+          errors = []
+
+          class Audit(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.ids = set()
+                  self.refs = []
+                  self.canonicals = 0
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  ident = attrs.get("id")
+                  if ident:
+                      if ident in self.ids:
+                          errors.append(f"{current}: duplicate id '{ident}'")
+                      self.ids.add(ident)
+                  if tag == "link" and attrs.get("rel", "").lower() == "canonical":
+                      self.canonicals += 1
+                  for key in ("href", "src"):
+                      value = attrs.get(key, "")
+                      if value:
+                          self.refs.append(value)
+
+          parsed = {}
+          for current in pages:
+              path = Path(current)
+              if not path.exists():
+                  errors.append(f"Missing page: {current}")
+                  continue
+              parser = Audit()
+              parser.feed(path.read_text(encoding="utf-8"))
+              parser.close()
+              parsed[current] = parser
+              if parser.canonicals != 1:
+                  errors.append(f"{current}: expected exactly one canonical URL, found {parser.canonicals}")
+
+          for current, parser in parsed.items():
+              for ref in parser.refs:
+                  parts = urlsplit(ref)
+                  if parts.scheme or parts.netloc or ref.startswith("//"):
+                      continue
+                  target = unquote(parts.path)
+                  if target.startswith("/"):
+                      continue
+                  target_path = (Path(current).parent / target) if target else Path(current)
+                  if target and not target_path.exists():
+                      errors.append(f"{current}: broken local reference '{ref}'")
+                      continue
+                  if parts.fragment:
+                      destination = target_path if target else Path(current)
+                      if destination.suffix.lower() in (".html", ".htm") and destination.exists():
+                          target_parser = parsed.get(str(destination))
+                          if target_parser is None:
+                              target_parser = Audit()
+                              target_parser.feed(destination.read_text(encoding="utf-8"))
+                          if unquote(parts.fragment) not in target_parser.ids:
+                              errors.append(f"{current}: missing anchor '{parts.fragment}' in '{destination}'")
+
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+          print("HTML checks passed: unique IDs, canonical tags and local links.")
+          PY
