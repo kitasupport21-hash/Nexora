@@ -56,16 +56,16 @@ The dashboard supports English and Bahasa Indonesia. Help articles can be edited
 
 ## Data and one-time credentials
 
-D1 contains the tables `enquiries`, `enquiry_rate_limits`, `project_requests`, `support_tickets`, `support_messages`, `reviews`, `help_articles`, `analytics_events`, and `public_rate_limits` (plus Cloudflare's internal `_cf_KV` table).
+D1 contains the tables `enquiries`, `enquiry_rate_limits`, `project_requests`, `support_tickets`, `support_messages`, `reviews`, `help_articles`, `analytics_events`, and `public_rate_limits`, and `submission_idempotency` (plus Cloudflare's internal `_cf_KV` table).
 
-Project and support access credentials are shown to the requester at creation time. Only a derived access hash is stored; administrators cannot recover the original access key. The requester must save the displayed code and key securely.
+Project submissions include a persistent client request ID. The backend stores the original project response against that ID so a retry after a timeout or page refresh does not create another project. The idempotency record stores the one-time response credentials; it must be treated as sensitive and retained only as long as needed. Project and support access credentials are shown to the requester at creation time. Only a derived access hash is stored; administrators cannot recover the original access key. The requester must save the displayed code and key securely.
 
 The website's project cost guide is indicative only, not a fixed quote or delivery commitment. Demo pages use sample data and do not create real orders or student records.
 
 ## Abuse controls and session security
 
 - Public enquiry submission is rate-limited to five submissions per IP per hour.
-- Project creation: five per IP per hour.
+- Project creation: no hourly submission cap; repeated retries with the same request ID return the original saved credentials instead of creating another project.
 - Project tracking: thirty per IP per hour.
 - Support ticket creation: five per IP per hour.
 - Support lookup: thirty per IP per hour.
