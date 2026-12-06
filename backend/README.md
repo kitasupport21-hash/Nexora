@@ -9,7 +9,7 @@
 - Worker source: `worker.js` deployed successfully.
 
 ## Current deployment status
-The database and Worker are created. Cloudflare currently reports both required secret bindings (`ADMIN_PASSWORD` and `SESSION_SECRET`) as present, alongside the `DB` binding. Secret values are not readable through this check. The runtime health, login, enquiry-save and status-update flows still require end-to-end testing before treating the backend as production-verified.
+The database and Worker are created. Cloudflare reports both required secret bindings (`ADMIN_PASSWORD` and `SESSION_SECRET`) as present, alongside the `DB` binding. The admin dashboard login has been opened successfully, two test enquiries were saved, and a status change to `In Progress` was confirmed to persist after refresh and in D1. Secret values are not readable through this check. The public health endpoint and a fresh live-site enquiry still need a separate final check. This is not a full security audit.
 
 ## Finish configuration in Cloudflare
 1. Open Cloudflare Dashboard → **Workers & Pages** → **nexora-api**.
@@ -20,7 +20,7 @@ The database and Worker are created. Cloudflare currently reports both required 
 4. Save/deploy the updated Worker.
 5. Test `https://nexora-api.nexora-digital-hq-2026.workers.dev/api/health`; it should return `{"ok":true}`.
 6. Open `https://nexora-api.nexora-digital-hq-2026.workers.dev/admin` and log in with the ADMIN_PASSWORD you created.
-7. Submit a test enquiry from the live Nexora website. Confirm it appears in the admin dashboard and can be moved through New, In Progress, and Completed.
+7. Submit a fresh test enquiry from the live Nexora website. Confirm it appears in the admin dashboard and test each status (New, In Progress, Completed).
 
 Never share either secret in chat, screenshots, source files, or GitHub. If either is exposed, rotate it immediately.
 
