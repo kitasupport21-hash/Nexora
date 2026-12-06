@@ -8,14 +8,38 @@ const menu=document.getElementById("menuToggle"),nav=document.getElementById("na
 menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));menu.textContent=open?"✕":"☰"});
 nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu.setAttribute("aria-expanded","false");menu.textContent="☰"}));
 document.getElementById("year").textContent=new Date().getFullYear();
-document.getElementById("contactForm").addEventListener("submit",e=>{
- e.preventDefault();const f=e.currentTarget;if(!f.reportValidity())return;
- const d=new FormData(f);
- const message="NEXORA PROJECT ENQUIRY\n\nName: "+d.get("name")+"\nEmail: "+d.get("email")+"\nService: "+d.get("service")+"\n\nProject details:\n"+d.get("details");
+const API_BASE="https://nexora-api.nexora-digital-hq-2026.workers.dev";
+const form=document.getElementById("contactForm");
+let pending=null;
+form.addEventListener("submit",e=>{
+ e.preventDefault();if(!form.reportValidity())return;
+ const d=new FormData(form);
+ pending={name:d.get("name"),email:d.get("email"),service:d.get("service"),details:d.get("details"),website:d.get("website")||""};
+ const message="NEXORA PROJECT ENQUIRY\\n\\nName: "+pending.name+"\\nEmail: "+pending.email+"\\nService: "+pending.service+"\\n\\nProject details:\\n"+pending.details;
  const encoded=encodeURIComponent(message);
  document.getElementById("sendWhatsApp").href="https://wa.me/919277305904?text="+encoded;
  document.getElementById("sendEmail").href="mailto:kitasupport21@gmail.com?subject="+encodeURIComponent("Nexora project enquiry")+"&body="+encoded;
  document.getElementById("sendOptions").hidden=false;
- document.getElementById("formNote").textContent="Your enquiry is ready. Choose WhatsApp or Email below. Review it before sending.";
+ document.getElementById("formNote").textContent="Your enquiry is ready. Choose WhatsApp or Email. It will also be saved securely for Nexora to review.";
  document.getElementById("sendOptions").scrollIntoView({behavior:"smooth",block:"nearest"});
 });
+async function saveEnquiry(){
+ if(!pending)return;
+ const response=await fetch(API_BASE+"/api/enquiries",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(pending)});
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok)throw new Error(data.error||"Enquiry could not be saved");
+ return data;
+}
+for(const id of ["sendWhatsApp","sendEmail"]){
+ const link=document.getElementById(id);
+ link.addEventListener("click",async e=>{
+  if(!pending)return;
+  e.preventDefault();
+  const destination=link.href;
+  const opened=window.open(destination,"_blank");
+  try{await saveEnquiry();document.getElementById("formNote").textContent="Enquiry saved. Review the message in your chosen app and press Send.";}
+  catch(err){document.getElementById("formNote").textContent="Your message app was opened, but the website could not save this enquiry yet. Please still send your message.";console.error(err);}
+  pending=null;
+  if(!opened)window.location.href=destination;
+ });
+}
