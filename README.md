@@ -14,7 +14,7 @@ https://kitasupport21-hash.github.io/Nexora/
 ## Languages
 - Public website, Privacy Policy and Terms support English (`EN`) and Indonesian (`ID`).
 - The visitor's language preference is saved in the browser.
-- The private admin dashboard also has `EN` / `ID` language controls.
+- The private admin dashboard also has `EN` / `ID` language controls, and the selected language is saved in the browser.
 
 ## Portfolio demos
 - The portfolio contains three clearly labelled interactive concept previews.
@@ -45,4 +45,4 @@ See [backend/README.md](backend/README.md) for Cloudflare Worker, D1 database, A
 
 ## Client portal
 
-The bilingual client portal is available at `portal.html` and uses `portal.js` with the Nexora Worker API. It includes a project scope guide (indicative only), project request submission with one-time project code/access key, secure status lookup, support tickets and asynchronous replies, public approved reviews with moderation, and a searchable EN/ID help center. The project code/access key and support ticket code/access key must be saved by the requester; access keys are not recoverable by administrators because only hashes are stored. Admin API routes are protected by the existing session login. The cost guide is not a fixed quote or delivery commitment.
+The bilingual client portal is available at `portal.html` and uses `portal.js` with the Nexora Worker API. It includes a project scope guide (indicative only), project request submission with one-time project code/access key, secure status lookup, support tickets and asynchronous replies, public approved reviews with moderation, and a searchable EN/ID help center. The project code/access key and support ticket code/access key must be saved by the requester; access keys are not recoverable by administrators because only hashes are stored. Admin API routes are protected by the existing session login. Admins can edit both English and Indonesian help article titles and content, then publish or unpublish each article; only published articles appear in the public portal. The cost guide is not a fixed quote or delivery commitment.
