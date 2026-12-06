@@ -30,16 +30,29 @@ async function saveEnquiry(){
  if(!response.ok)throw new Error(data.error||"Enquiry could not be saved");
  return data;
 }
+let saving=false;
 for(const id of ["sendWhatsApp","sendEmail"]){
  const link=document.getElementById(id);
  link.addEventListener("click",async e=>{
-  if(!pending)return;
+  if(!pending||saving)return;
   e.preventDefault();
+  saving=true;
   const destination=link.href;
-  const opened=window.open(destination,"_blank");
-  try{await saveEnquiry();document.getElementById("formNote").textContent="Enquiry saved. Review the message in your chosen app and press Send.";}
-  catch(err){document.getElementById("formNote").textContent="Your message app was opened, but the website could not save this enquiry yet. Please still send your message.";console.error(err);}
-  pending=null;
-  if(!opened)window.location.href=destination;
+  const links=[document.getElementById("sendWhatsApp"),document.getElementById("sendEmail")];
+  links.forEach(item=>{item.setAttribute("aria-disabled","true");item.style.pointerEvents="none";item.style.opacity=".6";});
+  let saved=false;
+  try{
+   await saveEnquiry();
+   saved=true;
+   document.getElementById("formNote").textContent="Enquiry saved successfully. Review the prepared message and press Send in your chosen app.";
+  }catch(err){
+   document.getElementById("formNote").textContent="The enquiry could not be saved right now. Your prepared message will still open; please press Send to contact Nexora.";
+   console.error("Nexora enquiry save failed:",err);
+  }finally{
+   pending=null;
+   saving=false;
+   links.forEach(item=>{item.removeAttribute("aria-disabled");item.style.pointerEvents="";item.style.opacity="";});
+  }
+  window.location.href=destination;
  });
 }
