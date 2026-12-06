@@ -9,12 +9,12 @@
 - Worker source: `worker.js` deployed successfully.
 
 ## Current deployment status
-The database and Worker are created. **The two required Worker secrets are not configured yet**, so the API returns a configuration error until they are added. Do not announce that enquiry storage or admin login is operational until the secrets are set and the health and login flows are tested.
+The database and Worker are created. Cloudflare currently reports both required secret bindings (`ADMIN_PASSWORD` and `SESSION_SECRET`) as present, alongside the `DB` binding. Secret values are not readable through this check. The runtime health, login, enquiry-save and status-update flows still require end-to-end testing before treating the backend as production-verified.
 
 ## Finish configuration in Cloudflare
 1. Open Cloudflare Dashboard → **Workers & Pages** → **nexora-api**.
 2. Open **Settings** → **Variables and Secrets**.
-3. Add these as **Secret** values (not plain text variables):
+3. If either secret binding is missing, add it as a **Secret** value (not a plain text variable):
    - `ADMIN_PASSWORD`: choose a long, unique password and keep it private.
    - `SESSION_SECRET`: generate a random secret with at least 32 bytes of entropy and keep it private.
 4. Save/deploy the updated Worker.
