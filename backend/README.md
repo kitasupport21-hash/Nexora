@@ -1,36 +1,42 @@
-# Nexora enquiry backend (Cloudflare Worker + D1)
+# Nexora enquiry backend
 
-This folder contains the server-side source for Nexora enquiry storage and a password-protected admin API. It is separate from GitHub Pages: GitHub Pages cannot execute backend code.
+## Provisioned resources
+- Cloudflare D1 database: `nexora-db` (APAC)
+- Worker: `nexora-api`
+- Worker URL: `https://nexora-api.nexora-digital-hq-2026.workers.dev`
+- Database binding: `DB`
+- Database schema: `schema.sql` has been applied successfully.
+- Worker source: `worker.js` deployed successfully.
 
-## What it provides
-- Public `POST /api/enquiries` to validate and save a project enquiry in D1.
+## Current deployment status
+The database and Worker are created. **The two required Worker secrets are not configured yet**, so the API returns a configuration error until they are added. Do not announce that enquiry storage or admin login is operational until the secrets are set and the health and login flows are tested.
+
+## Finish configuration in Cloudflare
+1. Open Cloudflare Dashboard → **Workers & Pages** → **nexora-api**.
+2. Open **Settings** → **Variables and Secrets**.
+3. Add these as **Secret** values (not plain text variables):
+   - `ADMIN_PASSWORD`: choose a long, unique password and keep it private.
+   - `SESSION_SECRET`: generate a random secret with at least 32 bytes of entropy and keep it private.
+4. Save/deploy the updated Worker.
+5. Test `https://nexora-api.nexora-digital-hq-2026.workers.dev/api/health`; it should return `{"ok":true}`.
+6. Open `https://nexora-api.nexora-digital-hq-2026.workers.dev/admin` and log in with the ADMIN_PASSWORD you created.
+7. Submit a test enquiry from the live Nexora website. Confirm it appears in the admin dashboard and can be moved through New, In Progress, and Completed.
+
+Never share either secret in chat, screenshots, source files, or GitHub. If either is exposed, rotate it immediately.
+
+## API
+- Public `POST /api/enquiries`: validates and stores name, email, service, details, status and timestamp in D1.
+- Public `GET /api/health`: health response.
 - Admin `POST /api/login` and `POST /api/logout`.
-- Admin-only `GET /api/enquiries` (latest 200).
-- Admin-only `PATCH /api/enquiries/:id` to set status to New, In Progress, or Completed.
-- HttpOnly, Secure, SameSite=Strict signed session cookie (12-hour expiry).
-- Origin check, request-size limit, field validation, and a honeypot field.
+- Admin-only `GET /api/enquiries`: latest 200 records.
+- Admin-only `PATCH /api/enquiries/:id`: update status to New, In Progress, or Completed.
+- Admin UI: `/admin`.
 
-## Required Cloudflare setup
-This is custom Nexora backend code, but it needs a hosting/runtime provider. The included deployment target is Cloudflare Workers + D1. This is not a third-party business API integration; Cloudflare hosts/runs the server and database. A Cloudflare account and user-controlled deployment are required. Nothing is live until deployed and tested.
-
-1. Create a D1 database named `nexora-db`.
-2. Run `schema.sql` against that database.
-3. Create a Worker and upload `worker.js`.
-4. Bind the D1 database to the Worker using binding name `DB`.
-5. Set Worker variables/secrets:
-   - `ALLOWED_ORIGIN` = `https://kitasupport21-hash.github.io`
-   - Secret `ADMIN_PASSWORD` = a long, unique admin password.
-   - Secret `SESSION_SECRET` = a randomly generated secret of at least 32 characters.
-6. Give the Worker a public URL, for example `https://nexora-api.<your-subdomain>.workers.dev`.
-7. Configure the website to use that exact API URL, then test submission and admin login before collecting real customer data.
-
-## Security and privacy notes
-- Never put `ADMIN_PASSWORD` or `SESSION_SECRET` in website files or GitHub.
-- This API stores the name, email, requested service, project details, status and creation time. It does not store a phone number or IP address.
-- Limit access to the Worker dashboard and database. Use a strong unique password and rotate secrets if exposed.
-- Add a privacy notice explaining what is collected, why, who can access it, and how deletion requests are handled before enabling live collection.
-- This starter does not yet include password reset, multiple admin accounts, email notifications, exports, or automated deletion/retention. Add these before scaling.
-- No customer data is sent to WhatsApp or email by this backend. The admin reviews enquiries in the dashboard/API.
-
-## Local checks
-Review the code and SQL before deployment. Do not accept live enquiries into this backend until the Worker, D1 binding, secrets, origin and website API integration are all configured and tested.
+## Privacy and security
+- The website does not print the WhatsApp number as visible text. The WhatsApp destination remains encoded in the link so customers can start a chat.
+- The email address is public by design.
+- The enquiry API stores customer name, email, service and project details. Publish a privacy notice and explain retention/access before collecting real enquiries.
+- Admin uses an HttpOnly, Secure, SameSite=Strict signed session cookie with a 12-hour expiry.
+- The API has basic input validation, a body size limit, a honeypot field, and an origin allow-list for the public site.
+- This starter does not include password reset, multiple admin users, automated deletion/retention, notifications, or exports.
+- Do not treat this as a fully audited production security system. Review, test and add rate limiting/abuse protection before promoting it widely.
