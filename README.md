@@ -24,4 +24,4 @@ Open `index.html` in a browser.
 - Test the enquiry flow on Android and desktop.
 
 ## Important
-This is a static marketing website. The enquiry form opens the visitor's email application; it does not send or store submissions automatically. No backend, customer login, order database, or payment processing is included.
+This is a static marketing website. The enquiry form copies the visitor's enquiry text to the clipboard; the visitor must paste and send it through their own email or WhatsApp. It does not send or store submissions automatically. No backend, customer login, order database, or payment processing is included.
