@@ -10,12 +10,19 @@ https://kitasupport21-hash.github.io/Nexora/
 - `privacy.html` — privacy information for enquiries
 - `terms.html` — website terms of use
 
+## Languages
+- Public website, Privacy Policy and Terms support English (`EN`) and Indonesian (`ID`).
+- The visitor's language preference is saved in the browser.
+- The private admin dashboard also has `EN` / `ID` language controls.
+
 ## Enquiry flow
 1. A visitor fills the project enquiry form.
 2. The visitor chooses WhatsApp or Email.
 3. On choosing an option, the website sends the entered name, email, service and project details to the Nexora Cloudflare Worker API for private storage.
 4. The selected communication app opens with a prepared message. The visitor must review it and press Send; opening the app does not itself send the message.
-5. The enquiry can be reviewed in the private admin dashboard.
+5. The enquiry can be reviewed in the private admin dashboard. The admin dashboard supports English and Indonesian.
+
+The API applies a basic per-IP limit of five valid enquiry submissions per hour. It stores a salted/secret-derived IP hash and removes older rate-limit entries during new submissions.
 
 ## Backend
 See [backend/README.md](backend/README.md) for Cloudflare Worker, D1 database, API and admin setup.
