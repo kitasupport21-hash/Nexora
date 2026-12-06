@@ -1,1 +1,3 @@
-User-agent: *\nAllow: /\n
+User-agent: *
+Allow: /
+Sitemap: https://kitasupport21-hash.github.io/Nexora/sitemap.xml
