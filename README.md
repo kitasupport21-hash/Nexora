@@ -6,7 +6,8 @@ Nexora is a responsive digital studio website for website, app/PWA and business-
 https://kitasupport21-hash.github.io/Nexora/
 
 ## Main pages
-- `index.html` — public website and project enquiry form
+- `index.html` — public website, interactive portfolio section and project enquiry form
+- `demos.html` — interactive front-end previews for ShopFlow, ClassDesk and a local business website
 - `privacy.html` — privacy information for enquiries
 - `terms.html` — website terms of use
 
@@ -14,6 +15,13 @@ https://kitasupport21-hash.github.io/Nexora/
 - Public website, Privacy Policy and Terms support English (`EN`) and Indonesian (`ID`).
 - The visitor's language preference is saved in the browser.
 - The private admin dashboard also has `EN` / `ID` language controls.
+
+## Portfolio demos
+- The portfolio contains three clearly labelled interactive concept previews.
+- ShopFlow demonstrates a sample product cart and checkout preview.
+- ClassDesk demonstrates adding sample students and toggling attendance.
+- Local Business builds a sample website brief that can be copied.
+- Demo data is temporary in the page; no real orders, student records or customer enquiries are created or sent.
 
 ## Enquiry flow
 1. A visitor fills the project enquiry form.
