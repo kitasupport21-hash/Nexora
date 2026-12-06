@@ -13,3 +13,19 @@
 .faq-section{background:#0b1222}.faq-list{max-width:850px;border-top:1px solid var(--line)}.faq-list details{border-bottom:1px solid var(--line);padding:0}.faq-list summary{list-style:none;cursor:pointer;padding:22px 42px 22px 2px;font:600 17px var(--display);position:relative}.faq-list summary::-webkit-details-marker{display:none}.faq-list summary:after{content:'+';position:absolute;right:6px;top:17px;color:var(--cyan);font:400 26px var(--font)}.faq-list details[open] summary:after{content:'−'}.faq-list details p{margin:0;padding:0 42px 22px 2px;max-width:700px;color:var(--muted);font-size:13px;line-height:1.85}.faq-list summary:focus-visible{outline:2px solid var(--cyan);outline-offset:4px;border-radius:3px}
 /* Keep legal-page language controls visible on small screens. */
 @media(max-width:620px){.site-header nav.legal-nav{display:flex;position:static;inset:auto;background:transparent;padding:0;border:0;flex-direction:row;align-items:center;gap:12px}}
+
+
+/* Mobile usability and keyboard focus polish */
+:where(a,button,input,select,textarea,summary):focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+@media(max-width:700px){
+  .portal-form input,.portal-form select,.portal-form textarea,#helpSearch{font-size:16px;min-height:44px}
+  .portal-form button,.portal-button,.portal-lang button{min-height:44px}
+  .portal-card{padding:18px}
+  .portal-item{min-width:0;overflow-wrap:anywhere}
+}
+@media(max-width:620px){
+  .site-header nav#nav a{display:block;width:100%;padding:5px 0;min-height:36px}
+  .site-header nav#nav .lang-btn{min-height:40px}
+  .send-options .button{min-height:44px;flex:1 1 100%}
+  .contact-form input,.contact-form select,.contact-form textarea{font-size:16px;min-height:44px}
+}
