@@ -46,3 +46,8 @@ See [backend/README.md](backend/README.md) for Cloudflare Worker, D1 database, A
 ## Client portal
 
 The bilingual client portal is available at `portal.html` and uses `portal.js` with the Nexora Worker API. It includes a project scope guide (indicative only), project request submission with one-time project code/access key, secure status lookup, support tickets and asynchronous replies, public approved reviews with moderation, and a searchable EN/ID help center. The project code/access key and support ticket code/access key must be saved by the requester; access keys are not recoverable by administrators because only hashes are stored. Admin API routes are protected by the existing session login. Admins can edit both English and Indonesian help article titles and content, then publish or unpublish each article; only published articles appear in the public portal. The cost guide is not a fixed quote or delivery commitment.
+
+## Admin dashboard tools
+- The private admin dashboard supports English and Indonesian, record search, status filters and date-range filters for enquiries, projects, support tickets and reviews.
+- Each of those four sections can export the currently filtered records as CSV. Exported fields omit values whose names indicate hashes, secrets, passwords or access keys.
+- Project status/internal notes, support replies and review moderation are managed from the dashboard. Admin API endpoints require an authenticated admin session.
