@@ -9,9 +9,75 @@
 <style>
 .portal{max-width:1050px;margin:auto;padding:44px 18px 80px}.portal-head{margin-bottom:28px}.portal-head h1{font-size:clamp(2rem,6vw,3.8rem);margin:10px 0}.portal-head p{color:#a9b6cb;max-width:650px}.portal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.portal-card{background:#111b2e;border:1px solid #263650;border-radius:16px;padding:22px;min-width:0}.portal-card.wide{grid-column:1/-1}.portal-card h2{margin:0 0 8px;font-size:1.35rem}.portal-card>p{color:#a9b6cb;font-size:.94rem}.portal-form{display:grid;gap:10px;margin-top:16px}.portal-form label{font-size:.88rem;color:#c5d0e0}.portal-form input,.portal-form select,.portal-form textarea{width:100%;padding:12px;border-radius:9px;border:1px solid #40516c;background:#0b1425;color:#fff;font:inherit}.portal-form textarea{min-height:95px;resize:vertical}.portal-form button,.portal-button{padding:12px 16px;border:0;border-radius:9px;background:#78e2d0;color:#06121d;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}.portal-note{color:#9aabc3;font-size:.85rem}.portal-workspace{margin-top:18px;padding-top:16px;border-top:1px solid #293a54}.portal-workspace h3{font-size:1.05rem;margin:20px 0 8px}.portal-item small{color:#9aabc3}.portal-item .status{display:inline-block;padding:3px 8px;border-radius:20px;background:#20344b;color:#8de8d8;font-size:.8rem}.portal-item button{margin-top:8px;padding:8px 11px;border:1px solid #40516c;border-radius:8px;background:#16243a;color:#fff}.portal-result{white-space:pre-wrap;overflow-wrap:anywhere;color:#80e4d2;margin-top:12px}.portal-list{display:grid;gap:10px;margin-top:12px}.portal-item{border:1px solid #293a54;border-radius:10px;padding:13px}.portal-item p{white-space:pre-wrap;color:#b9c7d9}.portal-lang{float:right}.portal-lang button{background:#16243a;color:#fff;border:1px solid #40516c;padding:8px 12px;border-radius:8px}.stars{font-size:1.2rem;letter-spacing:3px;color:#f2c66d}.calc-output{padding:14px;border-radius:10px;background:#0b1425;color:#80e4d2;margin-top:12px}.hidden{display:none!important}
 @media(max-width:700px){.portal-grid{grid-template-columns:1fr}.portal-card.wide{grid-column:auto}.portal{padding-top:28px}}
-@media print{body *{visibility:hidden!important}.portal-item.print-target,.portal-item.print-target *{visibility:visible!important}.portal-item.print-target{position:absolute;left:0;top:0;width:100%;background:#fff!important;color:#111!important;border:0!important}.portal-item.print-target p,.portal-item.print-target small,.portal-item.print-target strong{color:#111!important}.portal-item.print-target button{display:none!important}}</style></head><body>
+@media print{body *{visibility:hidden!important}.portal-item.print-target,.portal-item.print-target *{visibility:visible!important}.portal-item.print-target{position:absolute;left:0;top:0;width:100%;background:#fff!important;color:#111!important;border:0!important}.portal-item.print-target p,.portal-item.print-target small,.portal-item.print-target strong{color:#111!important}.portal-item.print-target button{display:none!important}}
+/* Refined client portal styling — same forms and workflows */
+.portal{max-width:1120px;padding:58px 22px 100px}
+.portal-head{max-width:860px;margin-bottom:28px;padding-bottom:30px;border-bottom:1px solid rgba(151,177,211,.17)}
+.portal-head h1{font:600 clamp(2.25rem,5.5vw,4rem)/1.08 var(--display);letter-spacing:-.055em;max-width:820px}
+.portal-head p{font-size:15px;line-height:1.85;color:var(--muted)}
+.portal-grid{gap:18px}
+.portal-card{
+  position:relative;overflow:hidden;
+  background:linear-gradient(145deg,rgba(22,36,58,.98),rgba(15,25,43,.98));
+  border:1px solid rgba(151,177,211,.19);
+  border-radius:17px;padding:24px;
+  box-shadow:0 14px 38px rgba(0,0,0,.13);
+  transition:border-color .2s ease,transform .2s ease;
+}
+.portal-card:before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:linear-gradient(90deg,rgba(124,229,212,.65),rgba(131,157,255,.12),transparent)}
+.portal-card h2{font:600 1.32rem var(--display);letter-spacing:-.025em}
+.portal-card>p{line-height:1.75;color:var(--muted)}
+.portal-form{gap:11px;margin-top:18px}
+.portal-form label{font-weight:600;color:#d2dced}
+.portal-form input,.portal-form select,.portal-form textarea,#helpSearch{
+  border:1px solid rgba(151,177,211,.27);border-radius:9px;
+  background:#0a1425;color:var(--text);
+  transition:border-color .18s ease,background .18s ease,box-shadow .18s ease;
+}
+.portal-form input:focus,.portal-form select:focus,.portal-form textarea:focus,#helpSearch:focus{
+  outline:none;border-color:var(--cyan);background:#0d1a2d;
+  box-shadow:0 0 0 3px rgba(124,229,212,.09);
+}
+.portal-form button,.portal-button{
+  min-height:44px;border-radius:9px;
+  transition:transform .18s ease,filter .18s ease,box-shadow .18s ease;
+}
+.portal-form button:hover,.portal-button:hover{filter:brightness(1.07);transform:translateY(-1px);box-shadow:0 8px 22px rgba(124,229,212,.1)}
+.portal-note{line-height:1.7}
+.portal-workspace{border-top-color:rgba(151,177,211,.2)}
+.portal-workspace h3{font:600 1.08rem var(--display);margin-top:24px}
+.portal-item{background:rgba(8,17,31,.32);border-color:rgba(151,177,211,.2);border-radius:11px;padding:15px}
+.portal-item p{line-height:1.75}
+.portal-item button{border-radius:8px;cursor:pointer;transition:border-color .18s ease,background .18s ease}
+.portal-item button:hover{border-color:var(--cyan);background:#1b3048}
+.portal-item .status{font-weight:700}
+.portal-result{font-size:.9rem;line-height:1.65}
+.portal-list{gap:11px}
+.calc-output{border:1px solid rgba(124,229,212,.17);background:rgba(8,17,31,.55);border-radius:11px;line-height:1.7}
+.portal-card hr{border:0;border-top:1px solid rgba(151,177,211,.18);margin:22px 0}
+#helpSearch{font:inherit;min-height:46px;padding:12px 14px}
+.portal-lang{float:right}
+.portal-lang button{border-radius:20px}
+@media(max-width:700px){
+  .portal{padding:35px 16px 70px}
+  .portal-head{padding-bottom:22px}
+  .portal-head h1{font-size:clamp(2rem,9vw,3rem)}
+  .portal-grid{gap:13px}
+  .portal-card{padding:19px}
+  .portal-card.wide{grid-column:auto}
+}
+@media(max-width:620px){
+  .site-header.portal-header{height:auto;min-height:70px;padding-top:12px;padding-bottom:10px;flex-wrap:wrap;gap:7px}
+  .site-header nav.portal-nav{display:flex!important;position:static;inset:auto;width:100%;padding:8px 0 2px;background:transparent;border:0;flex-direction:row;justify-content:space-between;align-items:center;gap:8px;font-size:11px}
+  .site-header nav.portal-nav a{display:inline-block;width:auto;min-height:36px;padding:6px 0;white-space:nowrap}
+  .site-header nav.portal-nav .lang-btn{min-height:36px;padding:6px 11px}
+  .portal-form input,.portal-form select,.portal-form textarea,#helpSearch{font-size:16px;min-height:46px}
+  .portal-form textarea{min-height:100px}
+  .portal-form button,.portal-button{width:100%}
+}
+</style></head><body>
 <a class="skip-link" href="#main-content">Skip to content</a>
-<header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">N</span><span>NEXORA</span></a><nav><a href="index.html" data-en="Home" data-id="Beranda">Home</a><a href="#build" data-en="Build project" data-id="Buat proyek">Build project</a><a href="#track" data-en="Track" data-id="Lacak">Track</a><button id="lang" class="lang-btn" type="button">ID</button></nav></header>
+<header class="site-header portal-header"><a class="brand" href="index.html"><span class="brand-mark">N</span><span>NEXORA</span></a><nav class="portal-nav"><a href="index.html" data-en="Home" data-id="Beranda">Home</a><a href="#build" data-en="Build project" data-id="Buat proyek">Build project</a><a href="#track" data-en="Track" data-id="Lacak">Track</a><button id="lang" class="lang-btn" type="button">ID</button></nav></header>
 <main class="portal" id="main-content"><div class="portal-head"><p class="eyebrow">NEXORA / CLIENT SPACE</p><h1 data-en="Plan, build and follow your project." data-id="Rencanakan, bangun, dan pantau proyek Anda.">Plan, build and follow your project.</h1><p data-en="A single place to estimate scope, send a project brief, follow progress, contact support and find answers." data-id="Satu tempat untuk memperkirakan ruang lingkup, mengirim brief proyek, memantau progres, menghubungi dukungan, dan menemukan jawaban.">A single place to estimate scope, send a project brief, follow progress, contact support and find answers.</p></div>
 <div class="portal-grid">
 <section class="portal-card" id="calculator"><h2 data-en="Project scope calculator" data-id="Kalkulator ruang lingkup proyek">Project scope calculator</h2><p data-en="Choose what you need to see a planning guide. This is not a price quote." data-id="Pilih kebutuhan Anda untuk melihat panduan perencanaan. Ini bukan penawaran harga.">Choose what you need to see a planning guide. This is not a price quote.</p><div class="portal-form"><label data-en="Project type" data-id="Jenis proyek">Project type</label><select id="calcType"><option value="1">Business website</option><option value="2">Web app / PWA</option><option value="3">Business system</option></select><label data-en="Feature complexity" data-id="Kompleksitas fitur">Feature complexity</label><select id="calcLevel"><option value="1">Basic</option><option value="2">Standard</option><option value="3">Advanced</option></select><label data-en="Integrations" data-id="Integrasi">Integrations</label><select id="calcIntegration"><option value="0">None</option><option value="1">1–2 integrations</option><option value="2">Several integrations</option></select><button id="calculate" data-en="Calculate scope" data-id="Hitung ruang lingkup">Calculate scope</button></div><div id="calcResult" class="calc-output hidden" aria-live="polite"></div><p class="portal-note" data-en="Final cost and timeline are confirmed only after a requirements review." data-id="Biaya dan jadwal akhir hanya dikonfirmasi setelah peninjauan kebutuhan.">Final cost and timeline are confirmed only after a requirements review.</p></section>
