@@ -47,6 +47,13 @@ See [backend/README.md](backend/README.md) for Cloudflare Worker, D1 database, A
 
 The bilingual client portal is available at `portal.html` and uses `portal.js` with the Nexora Worker API. It includes a project scope guide (indicative only), project request submission with one-time project code/access key, secure status lookup, support tickets and asynchronous replies, public approved reviews with moderation, and a searchable EN/ID help center. The project code/access key and support ticket code/access key must be saved by the requester; access keys are not recoverable by administrators because only hashes are stored. Retry-response records are encrypted before storage and automatically expired after 24 hours when a new idempotent submission is checked. Admin API routes are protected by the existing session login. Admins can edit both English and Indonesian help article titles and content, then publish or unpublish each article; only published articles appear in the public portal. The cost guide is not a fixed quote or delivery commitment.
 
+
+## Project workspace, quotations and notifications
+
+The client portal's project tracking section includes a credential-protected workspace with bilingual milestones, change requests, client notifications and issued quotations. Clients authenticate with their project code and one-time access key; the access key is stored as a secret-derived hash and is never returned by admin APIs. Admins manage milestones, review change requests, and issue quotations from the authenticated project card in the admin dashboard. Quotations are stored as issued records and can be printed or saved as PDF from the client portal. Notifications are in-portal only; no email, WhatsApp or push delivery is implied.
+
+The public case-studies.html page contains illustrative concept case studies only. It does not claim completed client engagements, endorsements or measured outcomes. The page is included in sitemap.xml.
+
 ## Admin dashboard tools
 - The private admin dashboard supports English and Indonesian, record search, status filters and date-range filters for enquiries, projects, support tickets and reviews.
 - Each of those four sections can export the currently filtered records as CSV. Exported fields omit values whose names indicate hashes, secrets, passwords or access keys.
