@@ -58,3 +58,8 @@ The public case-studies.html page contains illustrative concept case studies onl
 - The private admin dashboard supports English and Indonesian, record search, status filters and date-range filters for enquiries, projects, support tickets and reviews.
 - Each of those four sections can export the currently filtered records as CSV. Exported fields omit values whose names indicate hashes, secrets, passwords or access keys.
 - Project status/internal notes, support replies and review moderation are managed from the dashboard. Admin API endpoints require an authenticated admin session.
+
+
+## Project credentials and access-key rotation
+
+Each newly submitted project receives a fresh cryptographically random project code and access key. The access key is stored only as a secret-derived hash; the plaintext key is shown once to the requester. Admins can regenerate a project's access key from that project's admin card. Regeneration immediately invalidates the previous key and updates the protected workspace credentials for that project's change requests and notifications. The existing project code remains stable for that same project so its history, milestones and quotations stay linked; a newly created project receives a new code and key. Regenerated keys are shown once and must be securely shared with the client.
