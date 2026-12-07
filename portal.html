@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d1c">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4f7f4">
 <meta name="description" content="Use the Nexora client portal to submit project briefs, track progress, contact support and find help.">
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://kitasupport21-hash.github.io/Nexora/portal.html">
-<title>Nexora Client Portal</title><link rel="stylesheet" href="style.css">
+<title>Nexora Client Portal</title><link rel="stylesheet" href="style.css?v=20261208-light-redesign">
 <style>
 .portal{max-width:1050px;margin:auto;padding:44px 18px 80px}.portal-head{margin-bottom:28px}.portal-head h1{font-size:clamp(2rem,6vw,3.8rem);margin:10px 0}.portal-head p{color:#a9b6cb;max-width:650px}.portal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.portal-card{background:#111b2e;border:1px solid #263650;border-radius:16px;padding:22px;min-width:0}.portal-card.wide{grid-column:1/-1}.portal-card h2{margin:0 0 8px;font-size:1.35rem}.portal-card>p{color:#a9b6cb;font-size:.94rem}.portal-form{display:grid;gap:10px;margin-top:16px}.portal-form label{font-size:.88rem;color:#c5d0e0}.portal-form input,.portal-form select,.portal-form textarea{width:100%;padding:12px;border-radius:9px;border:1px solid #40516c;background:#0b1425;color:#fff;font:inherit}.portal-form textarea{min-height:95px;resize:vertical}.portal-form button,.portal-button{padding:12px 16px;border:0;border-radius:9px;background:#78e2d0;color:#06121d;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}.portal-note{color:#9aabc3;font-size:.85rem}.portal-workspace{margin-top:18px;padding-top:16px;border-top:1px solid #293a54}.portal-workspace h3{font-size:1.05rem;margin:20px 0 8px}.portal-item small{color:#9aabc3}.portal-item .status{display:inline-block;padding:3px 8px;border-radius:20px;background:#20344b;color:#8de8d8;font-size:.8rem}.portal-item button{margin-top:8px;padding:8px 11px;border:1px solid #40516c;border-radius:8px;background:#16243a;color:#fff}.portal-result{white-space:pre-wrap;overflow-wrap:anywhere;color:#80e4d2;margin-top:12px}.portal-list{display:grid;gap:10px;margin-top:12px}.portal-item{border:1px solid #293a54;border-radius:10px;padding:13px}.portal-item p{white-space:pre-wrap;color:#b9c7d9}.portal-lang{float:right}.portal-lang button{background:#16243a;color:#fff;border:1px solid #40516c;padding:8px 12px;border-radius:8px}.stars{font-size:1.2rem;letter-spacing:3px;color:#f2c66d}.calc-output{padding:14px;border-radius:10px;background:#0b1425;color:#80e4d2;margin-top:12px}.hidden{display:none!important}
 @media(max-width:700px){.portal-grid{grid-template-columns:1fr}.portal-card.wide{grid-column:auto}.portal{padding-top:28px}}
@@ -74,6 +74,53 @@
   .portal-form input,.portal-form select,.portal-form textarea,#helpSearch{font-size:16px;min-height:46px}
   .portal-form textarea{min-height:100px}
   .portal-form button,.portal-button{width:100%}
+}
+
+/* Portal re-skinned to match Nexora's new light visual identity */
+body{background:#f4f7f4!important;color:#172923!important}
+.site-header{background:rgba(250,252,250,.96)!important;border-bottom:1px solid #dce6df!important;box-shadow:0 6px 24px rgba(26,50,40,.06)!important}
+.site-header .brand{color:#172923!important}
+.site-header nav{color:#4a5b54!important}
+.site-header nav a{color:#4a5b54!important}
+.site-header nav a:hover{color:#087b6d!important}
+.portal-head{border-bottom-color:#d9e4dc!important}
+.portal-head .eyebrow{color:#087b6d!important}
+.portal-head h1{color:#172923!important}
+.portal-head p{color:#5f7069!important}
+.portal-card{
+ background:linear-gradient(145deg,#fff,#f8fbf9)!important;
+ border:1px solid #d9e4dc!important;
+ box-shadow:0 13px 34px rgba(31,62,48,.07)!important;
+}
+.portal-card:before{background:linear-gradient(90deg,#087b6d,#92cfc0,transparent)!important}
+.portal-card h2,.portal-workspace h3{color:#1b342a!important}
+.portal-card>p,.portal-note{color:#607169!important}
+.portal-form label{color:#40574c!important}
+.portal-form input,.portal-form select,.portal-form textarea,#helpSearch{
+ background:#fbfdfb!important;color:#172923!important;border:1px solid #d1ded5!important;
+}
+.portal-form input::placeholder,.portal-form textarea::placeholder,#helpSearch::placeholder{color:#899790!important}
+.portal-form input:focus,.portal-form select:focus,.portal-form textarea:focus,#helpSearch:focus{
+ border-color:#087b6d!important;box-shadow:0 0 0 3px rgba(8,123,109,.10)!important;background:#fff!important;
+}
+.portal-form button,.portal-button{background:#087b6d!important;color:#fff!important}
+.portal-item{background:#f5faf7!important;border-color:#d9e4dc!important;color:#20382f!important}
+.portal-item p,.portal-item strong{color:#294238!important}
+.portal-item small{color:#66776f!important}
+.portal-item .status{background:#e0f3ec!important;color:#087b6d!important}
+.portal-item button{background:#fff!important;color:#087b6d!important;border-color:#bddbd0!important}
+.portal-item button:hover{background:#eff8f4!important}
+.portal-result{color:#087b6d!important}
+.portal-workspace{border-top-color:#d9e4dc!important}
+.calc-output{background:#e9f5ef!important;color:#087b6d!important;border:1px solid #cce3d8!important}
+.portal-card hr{border-top-color:#d9e4dc!important}
+.stars{color:#bf8a23!important}
+.portal-lang button{background:#fff!important;color:#087b6d!important;border-color:#bddbd0!important}
+@media(max-width:620px){
+ .site-header.portal-header{background:#fbfdfb!important}
+ .site-header nav.portal-nav{background:transparent!important}
+ .site-header nav.portal-nav a{color:#4a5b54!important}
+ .site-header nav.portal-nav .lang-btn{background:#fff!important;color:#087b6d!important}
 }
 </style></head><body>
 <a class="skip-link" href="#main-content">Skip to content</a>
