@@ -39,3 +39,27 @@
  #studentName{min-width:0;flex:1}
  .demo-action{min-height:44px}
 }
+
+
+/* Demo page light-theme refinement */
+.demo-intro{border-bottom-color:#d9e4dc!important}
+.demo-intro .eyebrow{color:#087b6d!important}
+.demo-intro h1{color:#172923!important}
+.demo-intro h1 em{color:#087b6d!important}
+.demo-intro>p:last-child{color:#5f7069!important}
+.demo-panel{background:linear-gradient(145deg,#fff,#f8fbf9)!important;border-color:#d9e4dc!important;box-shadow:0 13px 34px rgba(31,62,48,.07)!important}
+.demo-heading h2{color:#172923!important}
+.demo-heading p,.demo-muted{color:#607169!important}
+.demo-pill{color:#087b6d!important;border-color:#bddbd0!important;background:#eff8f4!important}
+.sample-product,.cart-box,.student-row,.brief-result{background:#f4f9f6!important;border-color:#d9e4dc!important;color:#20382f!important}
+.sample-product b,.cart-box h3,.student-row b{color:#20382f!important}
+.cart-box ul,.brief-result p{color:#53685e!important}
+.demo-action{background:#fff!important;color:#087b6d!important;border-color:#a8d2c4!important}
+.demo-action:hover{background:#edf8f3!important}
+.primary-action{background:#087b6d!important;color:#fff!important;border-color:#087b6d!important}
+#studentName,.brief-form select{background:#fbfdfb!important;color:#172923!important;border-color:#d1ded5!important}
+.brief-form label,.attendance-summary{color:#607169!important}
+.attendance-summary b,.demo-feedback,.brief-result b{color:#087b6d!important}
+.demo-disclaimer{color:#6c7d74!important}
+.demo-back{color:#087b6d!important}
+@media(max-width:650px){.demo-panel{background:#fff!important}}
