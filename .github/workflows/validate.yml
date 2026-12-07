@@ -28,7 +28,7 @@ jobs:
           from urllib.parse import urlsplit, unquote
           import sys
 
-          pages = ["index.html", "portal.html", "demos.html", "privacy.html", "terms.html"]
+          pages = ["index.html", "portal.html", "demos.html", "case-studies.html", "privacy.html", "terms.html"]
           errors = []
 
           class Audit(HTMLParser):
