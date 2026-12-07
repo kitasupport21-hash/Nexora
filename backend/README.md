@@ -72,6 +72,7 @@ The website's project cost guide is indicative only, not a fixed quote or delive
 - Support replies: twelve per IP per hour.
 - Review submission: four per IP per hour.
 - Rate-limit storage uses a secret-derived IP hash rather than storing the raw IP address.
+- Admin login attempts are limited to ten per IP per hour; the limit stores only a secret-derived IP hash.
 - Admin endpoints are behind the session authentication guard.
 - Admin session cookie is HttpOnly, Secure and SameSite=Strict, with a 12-hour expiry.
 - Public help exposes published articles only; public reviews expose approved reviews only.
