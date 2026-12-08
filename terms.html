@@ -6,7 +6,7 @@
 <meta name="description" content="Terms for using the Nexora website and submitting project enquiries.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://kitasupport21-hash.github.io/Nexora/terms.html">
-<title>Terms of Use — Nexora</title><link rel="stylesheet" href="style.css?v=20261208-light-redesign">
+<title>Terms of Use — Nexora</title><link rel="stylesheet" href="style.css?v=20261208-motion-v1">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -44,4 +44,5 @@ const toggle=document.getElementById('langToggle');let lang=localStorage.getItem
 function applyLanguage(next){lang=next;document.documentElement.lang=lang;localStorage.setItem('nexora-language',lang);document.querySelectorAll('[data-lang]').forEach(el=>el.hidden=el.dataset.lang!==lang);document.querySelectorAll('[data-en][data-id]').forEach(el=>el.textContent=el.dataset[lang]);toggle.textContent=lang==='en'?'ID':'EN';toggle.setAttribute('aria-label',lang==='en'?'Switch to Indonesian':'Switch to English');}
 toggle.addEventListener('click',()=>applyLanguage(lang==='en'?'id':'en'));applyLanguage(lang);document.getElementById('year').textContent=new Date().getFullYear();
 </script>
+<script src="motion.js" defer></script>
 </body></html>
