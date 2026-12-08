@@ -359,3 +359,93 @@ html{scroll-behavior:smooth}
  .nx-scroll-progress{display:none}
  .service-card,.product-card,.portfolio-card,.portal-card,.demo-panel,.case,.button,.round-link,.demo-action{transition:none!important}
 }
+
+
+/* NEXORA UX REDESIGN — clear hierarchy, intentional actions and phone-first navigation */
+.site-header{padding-left:clamp(18px,5.5vw,78px);padding-right:clamp(18px,5.5vw,78px)}
+.site-header nav{gap:clamp(14px,2vw,26px);font-size:12px}
+.site-header nav .nav-cta{
+ border:0!important;border-radius:10px!important;padding:11px 16px!important;
+ min-height:42px;display:inline-flex;align-items:center;justify-content:center;
+ color:#fff!important;white-space:nowrap;box-shadow:0 8px 18px rgba(8,123,109,.14)
+}
+.site-header nav .nav-cta:hover{color:#fff!important;transform:translateY(-2px)}
+.site-header nav .nav-cta::after{display:none}
+.site-header nav .lang-btn{min-width:42px;min-height:40px}
+.proof-strip{
+ max-width:1120px;margin:-1px auto 0;padding:24px clamp(18px,5vw,60px);
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;
+ border:1px solid #dce8e0;border-radius:0 0 18px 18px;background:rgba(255,255,255,.76);
+ box-shadow:0 12px 32px rgba(31,62,48,.045)
+}
+.proof-item{display:flex;align-items:center;gap:14px;padding:4px 22px;min-width:0}
+.proof-item+.proof-item{border-left:1px solid #e1eae4}
+.proof-index{font:700 11px var(--display);color:#087b6d;letter-spacing:.12em}
+.proof-item strong,.proof-item small{display:block}
+.proof-item strong{font:600 13px var(--display);color:#20382f}
+.proof-item small{margin-top:3px;color:#718078;font-size:10px;line-height:1.5}
+.intro{padding-top:112px}
+.service-card{display:flex;flex-direction:column;align-items:flex-start;min-height:330px}
+.service-card .service-icon{margin:30px 0 15px}
+.service-card .tag{position:static;display:block;margin-top:auto;padding-top:18px;line-height:1.5}
+.service-link,.product-link{
+ display:inline-flex;align-items:center;gap:10px;color:#087b6d;font-size:12px;font-weight:700;
+ border-bottom:1px solid #a6d3c7;padding:7px 0 5px;margin-top:14px;
+ transition:gap .2s ease,color .2s ease,border-color .2s ease
+}
+.service-link:hover,.product-link:hover{gap:15px;color:#055e54;border-color:#087b6d}
+.product-info{align-items:flex-end}
+.product-info>div{min-width:0}
+.product-link{white-space:nowrap;margin:0 0 2px 12px;flex-shrink:0}
+.approach-cta{margin-top:28px}
+.portfolio-footer{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:22px}
+.portfolio-footer .disclaimer{margin:0;max-width:670px}
+.portfolio-footer .text-link{white-space:nowrap;color:#087b6d;font-weight:700;border-bottom:1px solid #a6d3c7;padding-bottom:4px}
+.contact-flow{margin-top:28px;padding:20px 22px;border:1px solid #d7e5dc;border-radius:14px;background:rgba(255,255,255,.56);max-width:440px}
+.contact-flow h3{font:600 15px var(--display);margin:0 0 13px;color:#20382f}
+.contact-flow ol{list-style:none;padding:0;margin:0;display:grid;gap:11px}
+.contact-flow li{display:flex;align-items:center;gap:12px}
+.contact-flow li>span{display:grid;place-items:center;width:27px;height:27px;flex:0 0 27px;border-radius:9px;background:#e3f2ec;color:#087b6d;font:700 10px var(--display)}
+.contact-flow li p{margin:0;color:#5f7069;font-size:12px}
+.contact-aside{margin-top:21px!important}
+.contact-form .submit{width:100%;min-height:50px;margin-top:8px}
+.contact-form .form-note{font-size:11px;line-height:1.7}
+.contact-form .send-options{border-radius:12px}
+.contact-form .send-options .button{flex:1 1 180px}
+.footer-links{flex-wrap:wrap}
+@media(max-width:900px){
+ .site-header{height:74px}
+ .site-header .menu-toggle{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border-radius:12px}
+ .site-header nav#nav{display:none;position:absolute;top:73px;left:12px;right:12px;width:auto;max-height:calc(100vh - 90px);overflow:auto;background:rgba(250,252,250,.98)!important;padding:17px;border:1px solid #d9e4dc;border-radius:0 0 16px 16px;box-shadow:0 18px 34px rgba(28,61,48,.14);flex-direction:column;align-items:stretch;gap:5px}
+ .site-header nav#nav.open{display:flex}
+ .site-header nav#nav a:not(.nav-cta){padding:11px 10px;min-height:44px;border-radius:8px}
+ .site-header nav#nav a:not(.nav-cta):hover{background:#edf7f2}
+ .site-header nav#nav .nav-cta{width:100%;margin-top:8px;min-height:48px}
+ .site-header nav#nav .lang-btn{align-self:flex-start;margin-top:8px}
+}
+@media(max-width:700px){
+ .proof-strip{margin:0 16px;padding:8px 17px;grid-template-columns:1fr;border-radius:0 0 15px 15px}
+ .proof-item{padding:12px 2px}
+ .proof-item+.proof-item{border-left:0;border-top:1px solid #e1eae4}
+ .intro{padding-top:78px}
+ .service-card{min-height:0;padding-bottom:22px}
+ .service-card .service-icon{margin:24px 0 12px}
+ .portfolio-footer{align-items:flex-start;flex-direction:column;gap:11px}
+ .portfolio-footer .text-link{white-space:normal}
+ .contact-flow{padding:17px}
+}
+@media(max-width:620px){
+ .site-header{padding-left:18px;padding-right:18px}
+ .site-header nav#nav{top:69px}
+ .site-header nav#nav a:not(.nav-cta){width:100%;padding:10px;min-height:44px}
+ .site-header nav#nav .nav-cta{min-height:48px;padding:12px 15px!important}
+ .product-info{align-items:flex-start;flex-direction:column}
+ .product-link{margin:12px 0 0}
+ .hero-actions .button{min-height:48px}
+ .hero-actions .text-link{padding:10px 0}
+ .contact-flow{margin-top:22px}
+ .footer-links{gap:12px 18px}
+}
+@media(prefers-reduced-motion:reduce){
+ .service-link,.product-link,.site-header nav .nav-cta{transition:none!important}
+}
