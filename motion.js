@@ -6,14 +6,14 @@ const selectors=[
  ".hero-copy>*",".hero-art",".intro .eyebrow",".intro h2",".intro-text",
  ".section-head>*",".service-card",".product-card",".approach-title>*",
  ".step",".portfolio-card",".faq-list details",".contact-copy>*",".contact-form",
- ".portal-head>*",".portal-card",".demo-intro>*",".demo-panel",".case-grid .case",
+ ".portal-head>*",".about-copy>*",".about-pillar",".portal-card",".demo-intro>*",".demo-panel",".case-grid .case",
  ".legal-main>*"
 ];
 const targets=[];
 selectors.forEach(selector=>doc.querySelectorAll(selector).forEach(el=>{if(!targets.includes(el))targets.push(el)}));
 targets.forEach((el,index)=>{
  el.classList.add("nx-reveal");
- const delay=el.matches(".service-card,.product-card,.portfolio-card,.step,.faq-list details,.portal-card,.demo-panel,.case")?(index%4)*85:0;
+ const delay=el.matches(".service-card,.product-card,.portfolio-card,.about-pillar,.step,.faq-list details,.portal-card,.demo-panel,.case")?(index%4)*85:0;
  el.style.setProperty("--nx-delay",delay+"ms");
 });
 body.classList.add("nx-motion-ready");
