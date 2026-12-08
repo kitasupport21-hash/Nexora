@@ -63,3 +63,8 @@ The public case-studies.html page contains illustrative concept case studies onl
 ## Project credentials and access-key rotation
 
 Each newly submitted project receives a fresh cryptographically random project code and access key. The access key is stored only as a secret-derived hash; the plaintext key is shown once to the requester. Admins can regenerate a project's access key from that project's admin card. Regeneration immediately invalidates the previous key and updates the protected workspace credentials for that project's change requests and notifications. The existing project code remains stable for that same project so its history, milestones and quotations stay linked; a newly created project receives a new code and key. Regenerated keys are shown once and must be securely shared with the client.
+
+
+## Public website trust and portfolio sections
+
+The home page includes an About section, expanded service deliverables and a "Built by Nexora" showcase. The showcase labels the public website and client portal as Nexora-owned live builds and describes the admin dashboard as a private internal system; it does not claim these are external client projects. ShopFlow and ClassDesk remain clearly identified as concept demos. Animations and reduced-motion accessibility support are retained.
