@@ -60,7 +60,7 @@ D1 contains the tables `enquiries`, `enquiry_rate_limits`, `project_requests`, `
 
 Project submissions include a persistent client request ID. The backend stores the original project response against that ID so a retry after a timeout or page refresh does not create another project. The idempotency record stores the temporary original response (including one-time credentials) encrypted with AES-GCM using key material derived from `SESSION_SECRET`. Cached idempotency responses expire after 24 hours and expired rows are deleted the next time a matching idempotent route is checked. Project and support access credentials are shown to the requester at creation time. Only a derived access hash is stored; administrators cannot recover the original access key. The requester must save the displayed code and key securely.
 
-The website's project cost guide is indicative only, not a fixed quote or delivery commitment. Demo pages use sample data and do not create real orders or student records.
+The website's project cost guide is indicative only, not a fixed quote or delivery commitment. The public Demos page runs three browser-based tools: ShopFlow saves product, stock and order records locally; BookFlow saves services and appointments locally and checks overlapping time slots; SiteForge generates a standalone HTML website. These records remain in the current browser on the current device and are not sent to this Worker or synchronised across devices. ShopFlow does not process payments, BookFlow does not send automated reminders, and SiteForge does not publish a domain automatically.
 
 ## Abuse controls and session security
 
