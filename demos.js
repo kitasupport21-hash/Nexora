@@ -100,7 +100,7 @@ $("siteForm").addEventListener("submit",e=>{e.preventDefault();renderSitePreview
 $("siteForm").addEventListener("input",()=>{renderSitePreview()});
 $("saveSite").addEventListener("click",saveSite);
 $("downloadSite").addEventListener("click",()=>{const data=getSiteForm();if(!data.name||!data.tagline){$("siteFeedback").textContent=tr("siteUpdated");return}downloadFile((data.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"business-site")+".html",makeSiteHTML(data),"text/html;charset=utf-8");$("siteFeedback").textContent=tr("websiteReady")});
-$("openSitePreview").addEventListener("click",()=>{const url=URL.createObjectURL(new Blob([makeSiteHTML(getSiteForm())],{type:"text/html"}));const tab=window.open(url,"_blank","noopener");if(!tab){$("siteFeedback").textContent=tr("previewBlocked");URL.revokeObjectURL(url);return}setTimeout(()=>URL.revokeObjectURL(url),60000)});
+$("openSitePreview").addEventListener("click",()=>{const url=URL.createObjectURL(new Blob([makeSiteHTML(getSiteForm())],{type:"text/html"}));const tab=window.open(url,"_blank");if(!tab){$("siteFeedback").textContent=tr("previewBlocked");URL.revokeObjectURL(url);return}try{tab.opener=null}catch{}setTimeout(()=>URL.revokeObjectURL(url),60000)});
 putSiteForm(readStore(STORAGE.site,SITE_DEFAULT)||SITE_DEFAULT);
 $("sitePreview").srcdoc=makeSiteHTML(getSiteForm());
 $("langToggle").addEventListener("click",()=>applyLanguage(lang==="en"?"id":"en"));
