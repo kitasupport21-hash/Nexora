@@ -695,3 +695,61 @@ footer{border-top-color:rgba(168,95,255,.18)}
 @media(max-width:620px){
   .site-header nav#nav{background:rgba(8,7,24,.98)!important}
 }
+
+
+/* NEXORA full-site palette lock — colors only; preserve all layout and behavior */
+:root{
+ --bg:#050511;--panel:#101329;--panel2:#171a35;--text:#f7f6ff;
+ --muted:#a7abc5;--line:#343052;--cyan:#bd35ff;--blue:#12a8ff;
+ --purple:#8b2cff;--magenta:#e000ff;--electric-blue:#12a8ff;--gold:#ffd23f;
+ color-scheme:dark;
+}
+html,body{background-color:#050511!important;color:#f7f6ff!important}
+body{background-image:radial-gradient(ellipse at 14% 16%,rgba(125,25,255,.12),transparent 34%),radial-gradient(ellipse at 88% 37%,rgba(0,140,255,.10),transparent 32%)!important}
+.site-header, .site-header.portal-header, .site-header.case-header{
+ background:rgba(5,5,17,.96)!important;border-color:rgba(174,65,255,.25)!important;
+}
+.site-header .brand,.site-header nav,.site-header nav a,.site-header .lang-btn{color:#f3efff!important}
+.site-header nav a:hover,.footer-links a:hover,.text-link:hover{color:#d98aff!important}
+.brand-mark{background:linear-gradient(135deg,#8b2cff,#12a8ff)!important;color:#fff!important}
+.eyebrow,.legal-back,.legal-main a,.footer-links a,.direct-contact a{color:#d36cff!important}
+.button.primary,.primary,.submit,.portal-button,.portal-form button,.primary-action{
+ background:linear-gradient(110deg,#8b20ff,#d000ff 52%,#128fff)!important;color:#fff!important;border-color:transparent!important;
+}
+.button.secondary,.lang-btn,.menu-toggle,.portal-lang button,.demo-action{
+ background:rgba(146,38,255,.09)!important;color:#dfa0ff!important;border-color:#75449c!important;
+}
+.button.secondary:hover,.demo-action:hover,.lang-btn:hover,.menu-toggle:hover{background:rgba(146,38,255,.2)!important}
+.proof-strip{background:linear-gradient(110deg,#0f0c23,#090e23)!important;border-color:#433260!important}
+.proof-item strong,.about-pillar h3,.contact-flow h3,.portfolio-info h3{color:#f4f1ff!important}
+.proof-item small,.about-pillar p,.about-copy>p:not(.eyebrow),.contact-flow li p{color:#a7abc5!important}
+.proof-index,.service-icon,.product-status,.portfolio-type,.service-link,.product-link{color:#d36cff!important}
+.proof-item+.proof-item{border-color:#34274e!important}
+.intro,.steps,.step,.faq-list,.faq-list details,.portal-workspace,footer{border-color:#39305c!important}
+.services,.products,.approach,.faq-section,.portfolio-section{
+ background:linear-gradient(145deg,#070716,#0d1028 60%,#070716)!important;color:#f7f5ff!important;
+}
+.service-card,.product-card,.portfolio-card,.about-pillar,.portal-card,.demo-panel,.case{
+ background:linear-gradient(145deg,#151630,#0c1229)!important;color:#f7f5ff!important;border-color:#3d315f!important;
+}
+.service-card.featured{background:linear-gradient(140deg,rgba(106,28,183,.28),rgba(14,32,67,.96))!important;border-color:rgba(188,53,255,.58)!important}
+.service-card p,.step p,.section-head>p,.product-info p,.portfolio-info p,.faq-list details p,.legal-main p,.legal-main li{color:#a7abc5!important}
+.service-includes li{color:#b5b4d1!important}
+.service-includes li:before,.pulse{background:linear-gradient(135deg,#d000ff,#12a8ff)!important}
+.tag,.disclaimer,.form-note,.portal-note{color:#979bb8!important}
+.contact{background:linear-gradient(120deg,#11102c,#080d21)!important}
+.contact-form,.contact-flow,.send-options{background:linear-gradient(145deg,#14102f,#0a122a)!important;border-color:#473267!important}
+.contact-form label{color:#d8d3ef!important}
+.contact-form input,.contact-form select,.contact-form textarea,.portal-form input,.portal-form select,.portal-form textarea,#helpSearch{
+ background:#090d20!important;color:#f7f5ff!important;border-color:#423767!important;
+}
+.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus,.portal-form input:focus,.portal-form select:focus,.portal-form textarea:focus,#helpSearch:focus{
+ border-color:#c044ff!important;box-shadow:0 0 0 3px rgba(188,53,255,.13)!important;
+}
+.faq-list summary{color:#f4f0ff!important}
+.faq-list summary:after{color:#d36cff!important}
+.legal-main h1,.legal-main h2{color:#f4f0ff!important}
+.legal-main .legal-updated{color:#979bb8!important}
+footer{background:#050511!important;color:#979bb8!important}
+.skip-link{background:#bd35ff!important;color:#fff!important}
+:where(a,button,input,select,textarea,summary):focus-visible{outline-color:#d36cff!important}
