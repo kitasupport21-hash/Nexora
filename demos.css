@@ -63,3 +63,42 @@
 .demo-disclaimer{color:#6c7d74!important}
 .demo-back{color:#087b6d!important}
 @media(max-width:650px){.demo-panel{background:#fff!important}}
+
+
+/* NEXORA NEON COLOR THEME — interactive demos */
+.demo-intro{border-bottom-color:#39305c!important}
+.demo-intro .eyebrow{color:#d36cff!important}
+.demo-intro h1{color:#f7f5ff!important}
+.demo-intro h1 em{color:#d36cff!important}
+.demo-intro>p:last-child{color:#a7abc5!important}
+.demo-panel{
+ background:linear-gradient(145deg,#151630,#0c1229)!important;
+ border-color:#3d315f!important;
+ box-shadow:0 13px 34px rgba(0,0,0,.25)!important;
+}
+.demo-heading h2{color:#f5f1ff!important}
+.demo-heading p,.demo-muted{color:#a7abc5!important}
+.demo-pill{color:#e0a0ff!important;border-color:#70429b!important;background:rgba(164,49,255,.10)!important}
+.sample-product,.cart-box,.student-row,.brief-result{
+ background:#0b1026!important;border-color:#403668!important;color:#f1edff!important;
+}
+.sample-product b,.cart-box h3,.student-row b{color:#f2edff!important}
+.cart-box ul,.brief-result p{color:#c4c4df!important}
+.demo-action{background:rgba(146,38,255,.09)!important;color:#dfa0ff!important;border-color:#9b4ad1!important}
+.demo-action:hover{background:rgba(146,38,255,.2)!important}
+.primary-action{background:linear-gradient(110deg,#8b20ff,#d000ff 52%,#128fff)!important;color:#fff!important;border:0!important}
+.thumb-one{background:#8b2cff!important;color:#fff!important}
+.thumb-two{background:#138fff!important;color:#fff!important}
+.thumb-three{background:#ffd23f!important;color:#171126!important}
+#studentName,.brief-form select{
+ background:#090d20!important;color:#f7f5ff!important;border-color:#423767!important;
+}
+.brief-form label,.attendance-summary{color:#a7abc5!important}
+.attendance-summary b,.demo-feedback,.brief-result b,.demo-back{color:#d36cff!important}
+.student-avatar{background:linear-gradient(135deg,#8c2cff,#128fff)!important;color:#fff!important}
+.attendance-btn{background:#3b1b66!important;color:#e7c0ff!important}
+.attendance-btn.absent{background:#482136!important;color:#ffb3cf!important}
+.demo-disclaimer{color:#979bb8!important}
+.demo-back{border-bottom-color:#a54dff!important}
+#studentName:focus,.brief-form select:focus{outline-color:#c044ff!important}
+
