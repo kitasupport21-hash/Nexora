@@ -1,19 +1,175 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050511"><meta name="description" content="Try Nexora's interactive front-end concept demos for shop management, classroom attendance and local business websites.">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050511">
+<meta name="description" content="Explore three practical, interactive business tools by Nexora: ShopFlow, BookFlow and SiteForge.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://kitasupport21-hash.github.io/Nexora/demos.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nexora">
-
-<meta property="og:title" content="Interactive Demos — Nexora">
-<meta property="og:description" content="Explore sample shop, classroom and local business experiences.">
-<meta property="og:url" content="https://kitasupport21-hash.github.io/Nexora/demos.html"><title>Interactive Demos — Nexora</title><link rel="stylesheet" href="style.css?v=20261209-neon-full-v2"><link rel="stylesheet" href="demos.css?v=20261209-neon-full-v2"><link rel="stylesheet" href="neon-site.css?v=20261209-neon-site-v1">
+<meta property="og:title" content="Interactive Business Tools — Nexora">
+<meta property="og:description" content="Manage a mini shop, organise appointments and build a business website.">
+<meta property="og:url" content="https://kitasupport21-hash.github.io/Nexora/demos.html">
+<title>Interactive Business Tools — Nexora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261209-neon-full-v2">
+<link rel="stylesheet" href="demos.css?v=20261209-business-tools-v3">
+<link rel="stylesheet" href="neon-site.css?v=20261209-neon-site-v1">
 </head>
 <body>
-<a class="skip-link" href="#main-content">Skip to content</a><header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">N</span><span>NEXORA</span></a><nav class="demo-nav"><a href="index.html#portfolio" data-t="backPortfolio">← Portfolio</a><button class="lang-btn" id="langToggle" type="button">ID</button></nav></header>
-<main class="demo-main" id="main-content"><div class="demo-intro"><p class="eyebrow" data-t="eyebrow">NEXORA / INTERACTIVE PREVIEWS</p><h1 data-t="title">Try the ideas.<br><em>Explore what’s possible.</em></h1><p data-t="intro">These lightweight front-end demos show example interactions. They use sample data only and do not connect to a live business database.</p></div>
-<section class="demo-panel" id="shopflow"><div class="demo-heading"><div><span class="demo-kicker">DEMO 01 / COMMERCE</span><h2>ShopFlow</h2><p data-t="shopDesc">A tiny storefront with a working sample cart.</p></div><span class="demo-pill" data-t="sample">SAMPLE DATA</span></div><div class="shop-layout"><div class="sample-products"><article class="sample-product"><div class="sample-thumb thumb-one">01</div><div><b data-t="productOne">Everyday Tote</b><small>₹499</small></div><button class="demo-action add-cart" data-product="tote" data-t="add">Add</button></article><article class="sample-product"><div class="sample-thumb thumb-two">02</div><div><b data-t="productTwo">Studio Bottle</b><small>₹299</small></div><button class="demo-action add-cart" data-product="bottle" data-t="add">Add</button></article><article class="sample-product"><div class="sample-thumb thumb-three">03</div><div><b data-t="productThree">Daily Notebook</b><small>₹199</small></div><button class="demo-action add-cart" data-product="notebook" data-t="add">Add</button></article></div><aside class="cart-box"><h3 data-t="yourCart">Your cart</h3><p id="cartEmpty" class="demo-muted" data-t="cartEmpty">Your cart is empty.</p><ul id="cartItems"></ul><div class="cart-total"><span data-t="total">Total</span><b id="cartTotal">₹0</b></div><button class="demo-action primary-action" id="checkout" data-t="checkout">Place sample order</button><p class="demo-feedback" id="cartFeedback" aria-live="polite"></p></aside></div></section>
-<section class="demo-panel" id="classdesk"><div class="demo-heading"><div><span class="demo-kicker">DEMO 02 / EDUCATION</span><h2>ClassDesk</h2><p data-t="classDesc">Add sample students and mark attendance.</p></div><span class="demo-pill" data-t="sample">SAMPLE DATA</span></div><div class="class-tools"><form id="studentForm"><input id="studentName" maxlength="40" required data-ph="studentPlaceholder" placeholder="Student name"><button class="demo-action" data-t="addStudent">Add student</button></form><div class="attendance-summary"><span data-t="present">Present</span><b id="presentCount">2 / 3</b></div></div><div class="student-list" id="studentList"><div class="student-row" data-present="true"><span><i class="student-avatar">A</i><b>Aarav</b></span><button class="attendance-btn" data-t="presentBtn">Present ✓</button></div><div class="student-row" data-present="true"><span><i class="student-avatar">M</i><b>Mira</b></span><button class="attendance-btn" data-t="presentBtn">Present ✓</button></div><div class="student-row" data-present="false"><span><i class="student-avatar">R</i><b>Rohan</b></span><button class="attendance-btn absent" data-t="absentBtn">Absent</button></div></div><p class="demo-feedback" id="classFeedback" aria-live="polite"></p></section>
-<section class="demo-panel" id="localbusiness"><div class="demo-heading"><div><span class="demo-kicker">DEMO 03 / LOCAL BUSINESS</span><h2 data-t="localTitle">A business, clearly presented.</h2><p data-t="localDesc">Choose a sample service and build a short website brief.</p></div><span class="demo-pill" data-t="sample">SAMPLE DATA</span></div><form class="brief-form" id="briefForm"><label for="businessType" data-t="businessType">Business type</label><select id="businessType"><option data-t="cafe">Café / Restaurant</option><option data-t="salon">Salon / Studio</option><option data-t="store">Local shop</option><option data-t="other">Other service</option></select><label for="goal" data-t="mainGoal">Main website goal</label><select id="goal"><option data-t="getCalls">Get more enquiries</option><option data-t="showMenu">Show services / menu</option><option data-t="bookings">Accept bookings</option></select><button class="demo-action primary-action" data-t="buildBrief">Build my sample brief</button></form><div class="brief-result" id="briefResult" hidden><b data-t="briefReady">Your sample brief is ready</b><p id="briefText"></p><button class="demo-action" type="button" id="copyBrief" data-t="copyBrief">Copy brief</button><span class="demo-feedback" id="copyFeedback" aria-live="polite"></span></div></section>
-<p class="demo-disclaimer" data-t="disclaimer">Demo only: changes are temporary and stay in this page. No real orders, student records or enquiries are created.</p><a class="demo-back" href="index.html#contact" data-t="talk">Have a project like this? Talk to Nexora ↗</a></main><script src="demos.js" defer></script><script src="motion.js" defer></script>
-</body></html>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="index.html"><span class="brand-mark">N</span><span>NEXORA</span></a>
+  <nav class="demo-nav" aria-label="Demo navigation">
+    <a href="index.html#portfolio" data-t="backPortfolio">← Portfolio</a>
+    <button class="lang-btn" id="langToggle" type="button" aria-label="Switch language">ID</button>
+  </nav>
+</header>
+<main class="demo-main" id="main-content">
+  <section class="demo-hero">
+    <div>
+      <p class="eyebrow" data-t="eyebrow">NEXORA / BUSINESS TOOLKIT</p>
+      <h1 data-t="title">Tools that do more.<br><em>Try them yourself.</em></h1>
+      <p data-t="intro">Three interactive business tools. Create records, manage workflows and build something you can take away.</p>
+    </div>
+    <div class="demo-hero-badge"><span class="live-dot"></span><span data-t="localRun">Runs in this browser</span><small data-t="localRunSub">Your records stay on this device</small></div>
+  </section>
+  <nav class="demo-jump" aria-label="Choose a tool">
+    <a href="#shopflow"><span>01</span><b>ShopFlow</b><small data-t="shopNav">Shop & orders</small></a>
+    <a href="#bookflow"><span>02</span><b>BookFlow</b><small data-t="bookNav">Appointments</small></a>
+    <a href="#siteforge"><span>03</span><b>SiteForge</b><small data-t="siteNav">Website builder</small></a>
+  </nav>
+
+  <section class="demo-panel app-panel" id="shopflow">
+    <div class="demo-heading">
+      <div><span class="demo-kicker">01 / COMMERCE MANAGEMENT</span><h2>ShopFlow</h2><p data-t="shopIntro">A practical mini-store manager: maintain products, take customer orders and track fulfilment.</p></div>
+      <span class="demo-pill"><span class="live-dot"></span><span data-t="workingTool">WORKING TOOL</span></span>
+    </div>
+    <div class="tool-stats" id="shopStats" aria-live="polite">
+      <article class="tool-stat"><span data-t="products">Products</span><b id="shopProductCount">0</b><small data-t="inCatalog">In your catalogue</small></article>
+      <article class="tool-stat"><span data-t="orders">Orders</span><b id="shopOrderCount">0</b><small data-t="allOrders">All saved orders</small></article>
+      <article class="tool-stat"><span data-t="salesValue">Order value</span><b id="shopRevenue">₹0</b><small data-t="notPayment">Order totals, not payments</small></article>
+      <article class="tool-stat"><span data-t="stockUnits">Stock units</span><b id="shopStock">0</b><small data-t="availableStock">Available inventory</small></article>
+    </div>
+    <div class="tool-layout shop-layout-v2">
+      <div class="tool-card">
+        <div class="tool-card-head"><div><span class="card-eyebrow" data-t="catalogue">CATALOGUE</span><h3 data-t="manageProducts">Manage products</h3></div><button type="button" class="control-btn" id="toggleProductForm" data-t="addProduct">+ Add product</button></div>
+        <form id="productForm" class="inline-create" hidden>
+          <label><span data-t="productName">Product name</span><input id="newProductName" maxlength="60" required data-ph="productNamePh" placeholder="e.g. Canvas bag"></label>
+          <label><span data-t="priceInr">Price (₹)</span><input id="newProductPrice" type="number" min="1" max="1000000" step="1" required placeholder="499"></label>
+          <label><span data-t="stock">Stock</span><input id="newProductStock" type="number" min="0" max="100000" step="1" required placeholder="10"></label>
+          <button type="submit" class="control-btn primary-control" data-t="saveProduct">Save product</button>
+        </form>
+        <div class="product-list-v2" id="productList" aria-live="polite"></div>
+      </div>
+      <div class="tool-card checkout-card">
+        <div class="tool-card-head"><div><span class="card-eyebrow" data-t="checkout">CHECKOUT</span><h3 data-t="newOrder">Create an order</h3></div><span class="mini-count" id="cartCount">0</span></div>
+        <div id="cartItems" class="cart-items-v2"><p class="empty-state" data-t="cartEmpty">Your cart is empty. Add a product to begin.</p></div>
+        <div class="cart-total-v2"><span data-t="orderTotal">Order total</span><b id="cartTotal">₹0</b></div>
+        <form id="checkoutForm" class="stack-form">
+          <label><span data-t="customerName">Customer name</span><input id="customerName" maxlength="80" required placeholder="Name"></label>
+          <label><span data-t="customerPhone">Customer phone</span><input id="customerPhone" type="tel" maxlength="24" required placeholder="+91 98765 43210"></label>
+          <label><span data-t="deliveryAddress">Delivery address</span><textarea id="deliveryAddress" rows="2" maxlength="300" required placeholder="Street, city, postal code"></textarea></label>
+          <button type="submit" class="control-btn primary-control full-control" id="createOrder" data-t="saveOrder">Save order</button>
+          <p class="form-feedback" id="shopFeedback" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+    <div class="tool-card records-card">
+      <div class="tool-card-head"><div><span class="card-eyebrow" data-t="orderRegister">ORDER REGISTER</span><h3 data-t="recentOrders">Recent orders</h3></div><div class="head-actions"><button type="button" class="text-control" id="exportOrders" data-t="exportCsv">Export CSV</button><button type="button" class="text-control danger-control" id="resetShop" data-t="resetData">Reset data</button></div></div>
+      <div class="record-list" id="orderList" aria-live="polite"><p class="empty-state" data-t="noOrders">No orders yet.</p></div>
+    </div>
+    <p class="tool-footnote" data-t="shopNote">Orders and stock are genuinely created and managed in this browser. This is not connected to an online payment gateway, courier or shared store database.</p>
+  </section>
+
+  <section class="demo-panel app-panel" id="bookflow">
+    <div class="demo-heading">
+      <div><span class="demo-kicker">02 / SERVICE BUSINESS</span><h2>BookFlow</h2><p data-t="bookIntro">Run an appointment desk: define services, take bookings, prevent double-booking and track each visit.</p></div>
+      <span class="demo-pill"><span class="live-dot"></span><span data-t="workingTool">WORKING TOOL</span></span>
+    </div>
+    <div class="tool-stats" id="bookingStats">
+      <article class="tool-stat"><span data-t="appointments">Appointments</span><b id="bookingCount">0</b><small data-t="allBookings">All saved bookings</small></article>
+      <article class="tool-stat"><span data-t="upcoming">Upcoming</span><b id="upcomingCount">0</b><small data-t="notCancelled">Not cancelled</small></article>
+      <article class="tool-stat"><span data-t="services">Services</span><b id="serviceCount">0</b><small data-t="activeServices">In your menu</small></article>
+      <article class="tool-stat"><span data-t="bookedValue">Booked value</span><b id="bookingValue">₹0</b><small data-t="estimatedValue">Estimated service value</small></article>
+    </div>
+    <div class="tool-layout booking-layout">
+      <div class="tool-card">
+        <div class="tool-card-head"><div><span class="card-eyebrow" data-t="serviceMenu">SERVICE MENU</span><h3 data-t="yourServices">Your services</h3></div></div>
+        <div id="serviceList" class="service-list-v2"></div>
+        <form id="serviceForm" class="inline-create service-create">
+          <label><span data-t="serviceName">Service name</span><input id="newServiceName" maxlength="60" required placeholder="e.g. Consultation"></label>
+          <label><span data-t="durationMins">Duration (minutes)</span><input id="newServiceDuration" type="number" min="15" max="240" step="15" value="30" required></label>
+          <label><span data-t="priceInr">Price (₹)</span><input id="newServicePrice" type="number" min="0" max="1000000" step="1" value="500" required></label>
+          <button type="submit" class="control-btn" data-t="addService">Add service</button>
+        </form>
+      </div>
+      <div class="tool-card">
+        <div class="tool-card-head"><div><span class="card-eyebrow" data-t="bookingDesk">BOOKING DESK</span><h3 data-t="createAppointment">Create appointment</h3></div></div>
+        <form id="bookingForm" class="stack-form">
+          <label><span data-t="customerName">Customer name</span><input id="bookingName" maxlength="80" required placeholder="Name"></label>
+          <label><span data-t="customerPhone">Phone number</span><input id="bookingPhone" type="tel" maxlength="24" required placeholder="+62 / +91"></label>
+          <label><span data-t="chooseService">Choose service</span><select id="bookingService" required></select></label>
+          <div class="form-two">
+            <label><span data-t="date">Date</span><input id="bookingDate" type="date" required></label>
+            <label><span data-t="time">Time</span><select id="bookingTime" required></select></label>
+          </div>
+          <label><span data-t="bookingNote">Note (optional)</span><textarea id="bookingNote" rows="2" maxlength="240" placeholder="Anything we should know?"></textarea></label>
+          <button type="submit" class="control-btn primary-control full-control" data-t="saveBooking">Save appointment</button>
+          <p class="form-feedback" id="bookingFeedback" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+    <div class="tool-card records-card">
+      <div class="tool-card-head"><div><span class="card-eyebrow" data-t="appointmentRegister">APPOINTMENT REGISTER</span><h3 data-t="manageBookings">Manage appointments</h3></div><div class="head-actions"><button type="button" class="text-control" id="exportBookings" data-t="exportCsv">Export CSV</button><button type="button" class="text-control danger-control" id="resetBookings" data-t="resetData">Reset data</button></div></div>
+      <div class="record-list" id="bookingList" aria-live="polite"><p class="empty-state" data-t="noBookings">No appointments yet.</p></div>
+    </div>
+    <p class="tool-footnote" data-t="bookNote">Bookings, availability checks and status updates work in this browser. This does not send SMS reminders or sync calendars across devices.</p>
+  </section>
+
+  <section class="demo-panel app-panel" id="siteforge">
+    <div class="demo-heading">
+      <div><span class="demo-kicker">03 / WEBSITE CREATION</span><h2>SiteForge</h2><p data-t="siteIntro">Create a real one-page website for a local business. Edit its details, preview it live and export the generated HTML file.</p></div>
+      <span class="demo-pill"><span class="live-dot"></span><span data-t="workingTool">WORKING TOOL</span></span>
+    </div>
+    <div class="siteforge-layout">
+      <div class="tool-card site-editor">
+        <div class="tool-card-head"><div><span class="card-eyebrow" data-t="siteEditor">SITE EDITOR</span><h3 data-t="businessDetails">Business details</h3></div></div>
+        <form id="siteForm" class="stack-form">
+          <label><span data-t="businessName">Business name</span><input id="siteBusinessName" maxlength="70" required placeholder="Your business"></label>
+          <label><span data-t="businessCategory">Business category</span><select id="siteCategory"><option value="Cafe">Café / Restaurant</option><option value="Salon">Salon / Beauty</option><option value="Retail">Retail shop</option><option value="Services">Professional services</option><option value="Other">Other business</option></select></label>
+          <label><span data-t="tagline">Headline</span><input id="siteTagline" maxlength="120" required placeholder="A clear promise to your customers"></label>
+          <label><span data-t="aboutBusiness">About the business</span><textarea id="siteAbout" rows="3" maxlength="500" placeholder="Tell visitors what makes your business useful."></textarea></label>
+          <label><span data-t="yourServices">Services or products (one per line)</span><textarea id="siteServices" rows="4" maxlength="600" placeholder="Service one&#10;Service two&#10;Service three"></textarea></label>
+          <label><span data-t="location">Location / address</span><input id="siteLocation" maxlength="140" placeholder="City, country"></label>
+          <label><span data-t="whatsappNumber">WhatsApp number</span><input id="siteWhatsapp" type="tel" maxlength="24" placeholder="Country code + number"></label>
+          <label><span data-t="accentColour">Website accent colour</span><select id="siteColour"><option value="#8b2cff">Neon purple</option><option value="#087b6d">Emerald</option><option value="#1767d2">Ocean blue</option><option value="#c36a25">Warm amber</option></select></label>
+          <div class="site-editor-actions">
+            <button type="submit" class="control-btn primary-control" data-t="updatePreview">Update preview</button>
+            <button type="button" class="control-btn" id="saveSite" data-t="saveDraft">Save draft</button>
+          </div>
+          <p class="form-feedback" id="siteFeedback" aria-live="polite"></p>
+        </form>
+      </div>
+      <div class="tool-card site-preview-card">
+        <div class="tool-card-head preview-head"><div><span class="card-eyebrow" data-t="livePreview">LIVE PREVIEW</span><h3 data-t="yourWebsite">Your website</h3></div><span class="preview-device-label" data-t="responsive">RESPONSIVE</span></div>
+        <iframe id="sitePreview" title="Generated local business website preview" sandbox="allow-popups allow-forms"></iframe>
+        <div class="site-export-actions">
+          <button type="button" class="control-btn primary-control" id="downloadSite" data-t="downloadHtml">Download website HTML</button>
+          <button type="button" class="control-btn" id="openSitePreview" data-t="openPreview">Open full preview</button>
+        </div>
+      </div>
+    </div>
+    <p class="tool-footnote" data-t="siteNote">SiteForge generates a real standalone HTML website that you can download and host. Saving a draft keeps the settings in this browser; publishing to a public domain is a separate hosting step.</p>
+  </section>
+  <section class="honest-note"><strong data-t="honestTitle">A clear note about how these tools work</strong><p data-t="honestText">These are fully interactive browser tools, not screenshots. Data is saved locally in the current browser on this device. It is not uploaded to Nexora or synced to another device. ShopFlow does not take payments; BookFlow does not send automated reminders; SiteForge exports HTML but does not publish a domain automatically.</p></section>
+  <a class="demo-back" href="index.html#contact" data-t="talk">Need a customised version for your business? Talk to Nexora ↗</a>
+</main>
+<script src="demos.js?v=20261209-business-tools-v3" defer></script>
+<script src="motion.js?v=20261208-studio-v3" defer></script>
+</body>
+</html>
