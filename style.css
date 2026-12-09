@@ -516,3 +516,182 @@ html{scroll-behavior:smooth}
 .portfolio-section .portfolio-footer .text-link{color:#087b6d}
 @media(max-width:900px){.work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.work-card:last-child{grid-column:1/-1}}
 @media(max-width:700px){.about-section{grid-template-columns:1fr;gap:27px}.about-pillars{gap:9px}.about-pillar{padding:17px}.work-grid{grid-template-columns:1fr}.work-card:last-child{grid-column:auto}.work-visual{height:200px}.service-card{min-height:0}.service-includes{margin:12px 0 0}}
+
+
+/* NEXORA NEON COLOR THEME — color-only refresh */
+:root{
+  --bg:#050511;
+  --panel:#101329;
+  --panel2:#171a35;
+  --text:#f7f6ff;
+  --muted:#a7abc5;
+  --line:#343052;
+  --cyan:#bd35ff;
+  --blue:#12a8ff;
+  --purple:#8b2cff;
+  --magenta:#e000ff;
+  --electric-blue:#12a8ff;
+  --gold:#ffd23f;
+}
+body{
+  background-color:var(--bg);
+  background-image:radial-gradient(ellipse at 14% 16%,rgba(125,25,255,.12),transparent 34%),radial-gradient(ellipse at 88% 37%,rgba(0,140,255,.10),transparent 32%);
+  color:var(--text);
+}
+.site-header{
+  background:rgba(5,5,17,.92);
+  border-bottom-color:rgba(174,65,255,.24);
+  box-shadow:0 8px 30px rgba(0,0,0,.24);
+}
+.brand{color:#fff}
+.brand-mark{background:linear-gradient(135deg,var(--purple),var(--electric-blue));color:#fff;box-shadow:0 0 22px rgba(153,45,255,.35)}
+nav{color:#d6d4ef}
+nav a:hover,.text-link:hover{color:#d98aff}
+.nav-cta{border-bottom-color:var(--magenta)}
+.lang-btn,.menu-toggle{border-color:#514078;color:#f5efff;background:rgba(17,15,40,.82)}
+.eyebrow,.service-icon,.product-status,.portfolio-type{color:#d36cff}
+.pulse{background:var(--magenta);box-shadow:0 0 14px var(--magenta)}
+.hero h1 span,.intro h2 em,.approach h2 em,.contact h2 em{
+  background:linear-gradient(100deg,#d000ff 0%,#a33cff 48%,#16aaff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-note,.hero-bottom{color:#9698b7}
+.note-line{background:linear-gradient(90deg,var(--magenta),var(--electric-blue))}
+.primary,.button.primary,.contact-form .submit{
+  background:linear-gradient(110deg,#8b20ff 0%,#d000ff 48%,#128fff 100%);
+  color:#fff;
+  box-shadow:0 8px 24px rgba(143,35,255,.25),0 0 22px rgba(0,145,255,.12);
+}
+.primary:hover,.button.primary:hover,.contact-form .submit:hover{
+  background:linear-gradient(110deg,#a34dff 0%,#e12aff 48%,#35b4ff 100%);
+  color:#fff;
+}
+.text-link,.back-top{color:#d4d2ed}
+.proof-strip{
+  background:linear-gradient(110deg,rgba(15,12,35,.96),rgba(9,14,35,.96));
+  border-color:#433260;
+  box-shadow:0 12px 34px rgba(0,0,0,.25),0 0 24px rgba(133,38,255,.08);
+}
+.proof-item+.proof-item{border-left-color:#34274e}
+.proof-index{color:#d46aff}
+.proof-item strong{color:#f4f1ff}
+.proof-item small{color:#9fa4c0}
+.intro{border-top-color:rgba(168,95,255,.16)}
+.services,.products{
+  background:linear-gradient(145deg,#080817,#0b1027 55%,#080817);
+}
+.service-card,.product-card,.portfolio-card{
+  background:linear-gradient(145deg,#12152e,#0c1024);
+  border-color:#37305a;
+}
+.service-card.featured{
+  background:linear-gradient(140deg,rgba(106,28,183,.28),rgba(14,32,67,.96));
+  border-color:rgba(188,53,255,.58);
+  box-shadow:inset 0 1px rgba(255,255,255,.06),0 12px 30px rgba(88,22,180,.12);
+}
+.service-no,.product-label,.tag{color:#a9a9cb}
+.service-link,.product-link,.portfolio-footer .text-link{
+  color:#d46aff;border-bottom-color:rgba(191,64,255,.62)
+}
+.service-link:hover,.product-link:hover,.portfolio-footer .text-link:hover{color:#33b5ff;border-bottom-color:#33b5ff}
+.product-status{color:#d46aff}
+.product-visual{background:radial-gradient(circle at 50% 40%,#28235a,#10132e 72%)}
+.mock-window,.class-board{
+  background:#141a36;border:1px solid #514078;
+  box-shadow:0 20px 50px rgba(0,0,0,.48),0 0 20px rgba(112,43,255,.12);
+}
+.mock-dots{color:#9b9bc0}
+.mock-row{background:#37375f}
+.mock-row.wide{background:#853fff}
+.mock-stats i{background:#242a50;border:1px solid #41406d}
+.board-side{background:#31235d}
+.board-main i{background:#26345f}
+.approach{background:#070817}
+.contact{background:linear-gradient(120deg,#11102c,#080d21)}
+.contact-flow{
+  background:linear-gradient(145deg,rgba(20,15,47,.88),rgba(10,18,42,.88));
+  border-color:#473267;
+}
+.contact-flow h3{color:#f3efff}
+.contact-flow li>span{background:rgba(166,55,255,.2);color:#e1a5ff}
+.contact-flow li p{color:#aeb0ca}
+.contact-form label{color:#d4d0eb}
+.contact-form input,.contact-form select,.contact-form textarea{
+  background:#0a0d20;border-color:#3c355e;color:var(--text)
+}
+.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{
+  border-color:#c044ff;box-shadow:0 0 0 3px rgba(188,53,255,.12)
+}
+.form-note,footer{color:#9296b4}
+footer{border-top-color:rgba(168,95,255,.18)}
+/* Dark violet treatment for the About and work sections */
+.about-section{
+  background:linear-gradient(135deg,#0a0a1c,#11102a 52%,#081326)!important;
+  border-top-color:#34254e!important;border-bottom-color:#34254e!important;
+}
+.about-copy h2,.about-copy h2 em{color:#f7f4ff}
+.about-copy h2 em{background:linear-gradient(90deg,#d000ff,#8b5bff,#12a8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.about-copy>p:not(.eyebrow){color:#a8abc7}
+.about-pillar{
+  background:linear-gradient(145deg,#151632,#0e132b);
+  border-color:#3b315f;
+  box-shadow:0 9px 28px rgba(0,0,0,.2);
+}
+.about-pillar>span{background:linear-gradient(135deg,rgba(151,35,255,.27),rgba(0,142,255,.18));color:#e0a0ff}
+.about-pillar h3{color:#f1efff}
+.about-pillar p,.service-includes li{color:#a8abc7}
+.service-includes li:before{background:linear-gradient(135deg,#d000ff,#12a8ff)}
+.portfolio-section{
+  background:linear-gradient(145deg,#070716,#0d1028 60%,#070716)!important;
+  color:var(--text)!important;
+}
+.portfolio-section .section-head h2{color:#f5f3ff!important}
+.portfolio-section .section-head>p{color:#a7abc5!important}
+.work-card{
+  background:linear-gradient(145deg,#141632,#0d1228)!important;
+  border-color:#3d315f!important;
+  box-shadow:0 13px 34px rgba(0,0,0,.25)!important;
+}
+.work-card:hover{border-color:#a33cff!important}
+.work-visual{background:linear-gradient(145deg,#17133b,#0d1b38)!important;border-bottom-color:#3c315e!important}
+.browser-bar{background:#0b1025;border-color:#3b345f;color:#a7a7c8}
+.browser-bar>b{color:#a7abc5}
+.site-preview-body,.portal-preview-body,.admin-preview-body{
+  background:#10152d;border-color:#3a345d;
+}
+.preview-brand{color:#f0eaff}
+.preview-hero i{background:#33345f}
+.preview-hero i:first-child{background:#8c39ff}
+.preview-orbit{border-color:#9b56ff;box-shadow:inset 0 0 0 8px rgba(127,54,255,.12)}
+.preview-orbit b{background:linear-gradient(135deg,#a21dff,#168fff);color:#fff}
+.preview-panels i,.preview-metric i,.admin-preview-stats i,.admin-preview-table i{background:#1b2142;border-color:#41406a}
+.preview-sidebar{background:#171433}
+.preview-sidebar i{background:#514078}
+.preview-sidebar i:first-child{background:#c047ff}
+.preview-content strong,.admin-preview-content strong{color:#eeeaff}
+.preview-row{background:#2a3156}
+.preview-action{background:linear-gradient(90deg,#9b24ff,#168fff)}
+.admin-preview-sidebar{background:#171334}
+.admin-preview-sidebar b{color:#cf85ff}
+.admin-preview-sidebar i{background:#625090}
+.private-note{background:#171533;border-color:#49366e;color:#c9b4ed}
+.portfolio-footer .disclaimer{color:#969bb9!important}
+.portfolio-section .portfolio-footer .text-link{color:#d46aff!important}
+.art-window{background:#131831;border:1px solid #4b3b78}
+.art-bar{background:#793eff}
+.art-product-row i,.art-lines{background:#252c53}
+.local-sign{background:#11152e;border-color:#8c42ff}
+.local-sign span{color:#49baff}
+.button.secondary{color:#d38aff;border-color:#a74dff}
+.button.secondary:hover{background:rgba(177,56,255,.12)}
+@media(max-width:900px){
+  .site-header nav#nav{
+    background:rgba(8,7,24,.98)!important;border-color:#49356f!important;
+    box-shadow:0 18px 34px rgba(0,0,0,.42)!important;
+  }
+  .site-header nav#nav a:not(.nav-cta){color:#e1ddf5!important}
+  .site-header nav#nav a:not(.nav-cta):hover{background:rgba(161,46,255,.17)!important}
+}
+@media(max-width:620px){
+  .site-header nav#nav{background:rgba(8,7,24,.98)!important}
+}
