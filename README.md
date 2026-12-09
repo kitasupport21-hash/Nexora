@@ -7,7 +7,7 @@ https://kitasupport21-hash.github.io/Nexora/
 
 ## Main pages
 - `index.html` — public website, interactive portfolio section and project enquiry form
-- `demos.html` — interactive front-end previews for ShopFlow, ClassDesk and a local business website
+- `demos.html` — three interactive browser tools: ShopFlow, BookFlow and SiteForge
 - `privacy.html` — privacy information for enquiries
 - `terms.html` — website terms of use
 
@@ -17,11 +17,11 @@ https://kitasupport21-hash.github.io/Nexora/
 - The private admin dashboard also has `EN` / `ID` language controls, and the selected language is saved in the browser.
 
 ## Portfolio demos
-- The portfolio contains three clearly labelled interactive concept previews.
-- ShopFlow demonstrates a sample product cart and checkout preview.
-- ClassDesk demonstrates adding sample students and toggling attendance.
-- Local Business builds a sample website brief that can be copied.
-- Demo data is temporary in the page; no real orders, student records or customer enquiries are created or sent.
+- The portfolio contains three interactive browser-based business tools.
+- ShopFlow manages a product catalogue, stock, cart, customer orders and order status locally.
+- BookFlow manages service menus, customer appointments, time-slot conflicts and appointment status locally.
+- SiteForge edits business details, renders a live website preview and exports a standalone HTML website.
+- ShopFlow and BookFlow save their records in browser storage on the current device. SiteForge saves its draft in browser storage and generates an HTML file. These tools do not sync with a cloud database; ShopFlow does not process payments and BookFlow does not send automatic reminders.
 
 ## Enquiry flow
 1. A visitor fills the project enquiry form.
@@ -40,7 +40,7 @@ See [backend/README.md](backend/README.md) for Cloudflare Worker, D1 database, A
 - Confirm status changes (New, In Progress, Completed) save after refresh.
 - Keep admin secrets private; never commit them to GitHub or share them in screenshots.
 - Review the privacy policy and terms against the actual business practices before promoting the site.
-- Product cards ShopFlow and ClassDesk are concepts, not released products.
+- The browser tools are interactive local experiences, not cloud-hosted SaaS products. Online payments, shared multi-device records, automated reminders and domain publishing require separate integrations.
 
 
 ## Client portal
