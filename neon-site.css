@@ -214,3 +214,27 @@ footer{background:#050511!important;border-color:#382754!important;color:#979abb
  .site-header nav#nav{background:rgba(8,7,24,.99)!important}
  .demo-panel{background:linear-gradient(145deg,#171532,#0c122b)!important}
 }
+
+
+/* Three-tool product cards */
+.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:stretch}
+.product-card{display:flex;flex-direction:column;min-width:0}
+.product-info{display:flex;flex:1;flex-direction:column;justify-content:space-between;gap:18px}
+.booking-visual{background:radial-gradient(circle at 50% 42%,#29204d,#111328 72%)!important}
+.booking-board{width:66%;max-width:245px;padding:15px;border-radius:11px;background:#0b1026;border:1px solid #494071;box-shadow:0 18px 40px #0005}
+.booking-board-top{display:flex;gap:5px;padding-bottom:12px;border-bottom:1px solid #39345f}
+.booking-board-top i{width:6px;height:6px;border-radius:50%;background:#b95cff}
+.booking-board-grid{display:grid;grid-template-columns:45px 1fr;gap:8px 12px;align-items:center;padding-top:12px}
+.booking-board-grid b{font-size:8px;color:#c4c0dc;font-weight:500}
+.booking-board-grid i{height:12px;border-radius:4px;background:linear-gradient(90deg,#8b2cff,#168fff)}
+.booking-board-grid i:nth-child(4n){width:68%;background:#219a8a}
+.site-builder-visual{background:radial-gradient(circle at 50% 42%,#1d3b55,#111328 72%)!important}
+.site-builder-window{width:67%;max-width:245px;height:145px;border:1px solid #51637f;border-radius:10px;background:#f4f6fb;padding:12px;box-shadow:0 18px 40px #0005}
+.site-builder-window>span{display:inline-block;width:6px;height:6px;margin-right:4px;border-radius:50%;background:#8a2cff}
+.site-builder-hero{height:67px;margin:10px 0;border-radius:6px;background:linear-gradient(115deg,#17233c,#6533a6 58%,#138fff)}
+.site-builder-panels{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.site-builder-panels i{height:30px;border-radius:5px;background:#d9deeb}
+.site-builder-panels i:nth-child(2){background:#d8cafa}
+.site-builder-panels i:nth-child(3){background:#c2e2f6}
+@media(max-width:950px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:620px){.product-grid{grid-template-columns:1fr!important}}
