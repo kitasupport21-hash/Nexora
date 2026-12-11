@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050511">
+<meta name="robots" content="noindex,nofollow">
+<title>TapProof QA — Blank Test Report Template</title>
+<link rel="stylesheet" href="style.css?v=20261209-neon-full-v2">
+<style>
+body{background:#f5f6fa!important;color:#172033!important}.report{max-width:980px;margin:30px auto;padding:clamp(16px,4vw,38px);background:#fff;border:1px solid #dce2eb;border-radius:16px;color:#172033}.report h1,.report h2,.report h3{color:#172033}.report p,.report li{color:#4e5a6d;line-height:1.65}.report label{color:#425066;font-weight:700;display:block;margin:11px 0 5px}.report input,.report textarea,.report select{width:100%;border:1px solid #cfd7e3;border-radius:8px;padding:9px;background:#fff;color:#172033}.report textarea{min-height:75px}.report-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.report table{width:100%;border-collapse:collapse;margin:15px 0}.report th,.report td{border:1px solid #d5dce6;padding:9px;text-align:left;vertical-align:top;color:#263246}.report th{background:#eef2f7}.report .muted{color:#69758a}.report .warning{border-left:4px solid #7c3aed;padding:10px 13px;background:#f5f0ff}.report .actions{display:flex;gap:10px;justify-content:flex-end;max-width:980px;margin:16px auto}.report .btn{background:#172033;color:#fff;border:0;border-radius:8px;padding:10px 14px;font-weight:700}.report .blank{min-height:44px}.report .bugrow td{height:82px}@media(max-width:640px){.report-grid{grid-template-columns:1fr}.report{margin:12px;border-radius:10px}.report table{font-size:12px}.report th,.report td{padding:6px}}@media print{body{background:#fff!important}.report{max-width:none;margin:0;border:0;border-radius:0;padding:0}.report .actions{display:none}.report input,.report textarea,.report select{border-color:#bbb}.report{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="actions"><a class="btn" href="tapproof.html">← TapProof QA</a><button class="btn" onclick="window.print()">Print / Save as PDF</button></div>
+<main class="report">
+<p><strong>TAPPROOF QA · BY NEXORA</strong></p>
+<h1>Mobile Website QA Report</h1>
+<p class="warning"><strong>Blank template only.</strong> This document contains no client test results. Complete only the checks actually performed, attach genuine evidence and mark anything not checked as “Not tested”.</p>
+<div class="report-grid">
+ <div><label>Client / agency</label><input placeholder="Client or agency name"></div>
+ <div><label>Website URL</label><input placeholder="https://example.com"></div>
+ <div><label>Test date</label><input type="date"></div>
+ <div><label>Tester / report reference</label><input placeholder="Tester name / QA-001"></div>
+ <div><label>Device and Android version</label><input placeholder="Device model / Android version"></div>
+ <div><label>Browser and version</label><input placeholder="Chrome version"></div>
+ <div><label>Authorised scope</label><input placeholder="Pages and agreed user journey"></div>
+ <div><label>Test environment</label><select><option>Staging</option><option>Production with written approval and safe test data</option><option>Other agreed environment</option></select></div>
+</div>
+<h2>1. Test summary</h2>
+<p class="muted">Mark only what was verified during this test session.</p>
+<table><thead><tr><th>Test area</th><th>Status</th><th>Evidence / notes</th></tr></thead><tbody>
+<tr><td>Mobile layout and horizontal overflow</td><td><select><option>Not tested</option><option>Pass</option><option>Fail</option><option>Blocked</option></select></td><td><input placeholder="Evidence ID or note"></td></tr>
+<tr><td>Navigation and important links</td><td><select><option>Not tested</option><option>Pass</option><option>Fail</option><option>Blocked</option></select></td><td><input placeholder="Evidence ID or note"></td></tr>
+<tr><td>Form validation and error states</td><td><select><option>Not tested</option><option>Pass</option><option>Fail</option><option>Blocked</option></select></td><td><input placeholder="Evidence ID or note"></td></tr>
+<tr><td>Enquiry / booking journey</td><td><select><option>Not tested</option><option>Pass</option><option>Fail</option><option>Blocked</option></select></td><td><input placeholder="Evidence ID or note"></td></tr>
+<tr><td>WhatsApp / email message formatting</td><td><select><option>Not tested</option><option>Pass</option><option>Fail</option><option>Blocked</option></select></td><td><input placeholder="Evidence ID or note"></td></tr>
+<tr><td>Language switch and data retention</td><td><select><option>Not tested</option><option>Pass</option><option>Fail</option><option>Blocked</option></select></td><td><input placeholder="Evidence ID or note"></td></tr>
+<tr><td>Repeat tap / retry handling</td><td><select><option>Not tested</option><option>Pass</option><option>Fail</option><option>Blocked</option></select></td><td><input placeholder="Evidence ID or note"></td></tr>
+</tbody></table>
+<h2>2. Defect log</h2>
+<p class="muted">Duplicate this table row in your working copy for each confirmed defect. Do not record a suspected issue as confirmed until it has been reproduced or clearly evidenced.</p>
+<table><thead><tr><th>Bug ID / severity</th><th>Steps to reproduce</th><th>Expected result</th><th>Actual result / evidence</th><th>Retest status</th></tr></thead><tbody>
+<tr class="bugrow"><td>BUG-01<br><input placeholder="Critical / High / Medium / Low"></td><td><textarea placeholder="1. Open…&#10;2. Tap…"></textarea></td><td><textarea placeholder="What should happen"></textarea></td><td><textarea placeholder="What happened + screenshot/video ID"></textarea></td><td><select><option>Not retested</option><option>Fixed — pass</option><option>Still fails</option><option>Blocked</option></select></td></tr>
+<tr class="bugrow"><td>BUG-02<br><input placeholder="Critical / High / Medium / Low"></td><td><textarea placeholder="1. Open…&#10;2. Tap…"></textarea></td><td><textarea placeholder="What should happen"></textarea></td><td><textarea placeholder="What happened + screenshot/video ID"></textarea></td><td><select><option>Not retested</option><option>Fixed — pass</option><option>Still fails</option><option>Blocked</option></select></td></tr>
+</tbody></table>
+<h2>3. Retest summary</h2>
+<div class="report-grid"><div><label>Retest date</label><input type="date"></div><div><label>Build / URL tested</label><input placeholder="Updated URL or build reference"></div></div>
+<label>Retest notes</label><textarea placeholder="List each bug ID and whether it passed, still failed or was blocked."></textarea>
+<h2>4. Scope and limitations</h2>
+<p>Testing covered only the pages, flows, device and browser listed above. This is a manual functional QA report, not a penetration test, security audit, accessibility certification, SEO audit or guarantee that the website is defect-free. Unchecked areas must remain marked “Not tested”.</p>
+<label>Additional notes / exclusions</label><textarea placeholder="Record access limits, skipped areas, third-party dependencies and agreed exclusions."></textarea>
+<p class="muted">Prepared by TapProof QA by Nexora · Share this report privately with the commissioning client.</p>
+</main>
+</body></html>
