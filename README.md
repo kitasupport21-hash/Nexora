@@ -32,6 +32,12 @@ https://kitasupport21-hash.github.io/Nexora/
 
 Enquiry submissions do not have an hourly per-IP cap. Each browser form submission sends a unique request ID; a database unique index makes safe retries and repeated taps idempotent without blocking genuine new enquiries.
 
+## TapProof QA
+
+- `tapproof.html` explains Nexora’s Android Chrome mobile website QA pilot service, what is checked, deliverables and current coverage limits.
+- `tapproof-report-template.html` is a blank printable report template; it contains no fabricated client result or pass claim.
+- Initial offer is a proposed USD 19 pilot for up to three pages and one key enquiry/booking journey, confirmed against scope before acceptance. Testing requires the site owner’s permission and uses approved test data.
+
 ## Backend
 See [backend/README.md](backend/README.md) for Cloudflare Worker, D1 database, API and admin setup.
 
