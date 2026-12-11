@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050511">
+<meta name="description" content="TapProof QA by Nexora: Android-first mobile website testing with clear evidence, bug reports and retest notes.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://kitasupport21-hash.github.io/Nexora/tapproof.html">
+<title>TapProof QA by Nexora — Mobile Website Testing</title>
+<link rel="stylesheet" href="style.css?v=20261209-neon-full-v2">
+<link rel="stylesheet" href="neon-site.css?v=20261209-demo-tools-v3">
+<style>
+.qa-hero{padding:clamp(45px,8vw,95px) 0 55px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(250px,.85fr);gap:35px;align-items:center}
+.qa-hero h1{font-size:clamp(2.4rem,6vw,5rem);line-height:1.02;letter-spacing:-.055em;margin:12px 0 22px}
+.qa-hero h1 em{font-style:normal;background:linear-gradient(90deg,#bd35ff,#258dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.qa-lead{font-size:clamp(1rem,2vw,1.18rem);line-height:1.75;max-width:690px;color:var(--muted)}
+.qa-art{border:1px solid #3c315b;border-radius:24px;padding:25px;background:radial-gradient(circle at 70% 15%,rgba(123,40,255,.25),transparent 40%),linear-gradient(145deg,#15142c,#0c1226);min-height:270px;display:grid;align-content:center;gap:13px}
+.qa-check{display:flex;align-items:center;gap:12px;border:1px solid #3c315b;background:#11172e;border-radius:13px;padding:12px 14px;color:#f7f3ff}
+.qa-check span{width:25px;height:25px;display:grid;place-items:center;border-radius:8px;background:#2b1746;color:#d98dff;font-weight:900}
+.qa-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:22px 0}
+.qa-card{border:1px solid #393052;background:linear-gradient(145deg,#15152f,#0d1328);border-radius:17px;padding:19px}
+.qa-card h3{margin:7px 0 8px}.qa-card p,.qa-card li{color:var(--muted);line-height:1.65}
+.qa-card ul{padding-left:19px;margin-bottom:2px}
+.qa-section{padding:36px 0;border-top:1px solid rgba(120,100,170,.25)}
+.qa-section h2{font-size:clamp(1.7rem,4vw,2.7rem);margin:6px 0 15px}
+.qa-columns{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.qa-price{font-size:2.4rem;font-weight:850;letter-spacing:-.04em}
+.qa-price small{font-size:.9rem;font-weight:500;color:var(--muted)}
+.qa-note{border-left:3px solid #a83df0;padding:10px 14px;color:var(--muted);background:rgba(120,40,190,.08);border-radius:0 10px 10px 0}
+.qa-list{padding-left:20px;line-height:1.85;color:var(--muted)}
+.qa-cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:20px}
+.qa-small{font-size:.9rem;color:var(--muted);line-height:1.7}
+@media(max-width:760px){.qa-hero{grid-template-columns:1fr;gap:20px;padding-top:36px}.qa-art{min-height:220px}.qa-grid{grid-template-columns:1fr}.qa-columns{grid-template-columns:1fr}}
+@media print{header,footer,.qa-cta,.qa-art{display:none!important}body{background:#fff!important;color:#111!important}.qa-card,.qa-section{background:#fff!important;color:#111!important;box-shadow:none!important;border-color:#ddd!important}.qa-card p,.qa-card li,.qa-list,.qa-small,.qa-lead{color:#333!important}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+ <a class="brand" href="index.html"><span class="brand-mark">N</span><span>NEXORA</span></a>
+ <nav class="legal-nav">
+  <a class="nav-cta" href="index.html" data-en="← Nexora home" data-id="← Beranda Nexora">← Nexora home</a>
+  <button id="langToggle" class="lang-btn" type="button" aria-label="Switch to Indonesian">ID</button>
+ </nav>
+</header>
+<main class="legal-main" id="main-content">
+ <section class="qa-hero">
+  <div>
+   <p class="eyebrow" data-en="TAPPROOF QA · BY NEXORA" data-id="TAPPROOF QA · OLEH NEXORA">TAPPROOF QA · BY NEXORA</p>
+   <h1 data-en-html="Catch mobile website issues <em>before customers do.</em>" data-id-html="Temukan masalah situs seluler <em>sebelum pelanggan mengalaminya.</em>">Catch mobile website issues <em>before customers do.</em></h1>
+   <p class="qa-lead" data-en="A focused manual QA check of your website on Android Chrome. We follow the key visitor journey, capture reproducible issues and explain what needs attention — so your team can fix problems before launch or handover." data-id="Pemeriksaan QA manual yang terarah untuk situs web Anda di Android Chrome. Kami mengikuti alur pengunjung utama, merekam masalah yang dapat diulang, dan menjelaskan bagian yang perlu diperbaiki sebelum peluncuran atau serah terima.">A focused manual QA check of your website on Android Chrome. We follow the key visitor journey, capture reproducible issues and explain what needs attention — so your team can fix problems before launch or handover.</p>
+   <div class="qa-cta">
+    <a class="button primary" href="mailto:kitasupport21@gmail.com?subject=TapProof%20QA%20pilot" data-en="Request a $19 pilot ↗" data-id="Minta uji coba $19 ↗">Request a $19 pilot ↗</a>
+    <a class="button secondary" href="tapproof-report-template.html" data-en="View blank report template" data-id="Lihat template laporan kosong">View blank report template</a>
+   </div>
+   <p class="qa-small" data-en="Introductory price: USD $19 for up to 3 pages and one key enquiry or booking journey, subject to a confirmed scope. No subscription or automatic renewal." data-id="Harga perkenalan: USD $19 untuk maksimal 3 halaman dan satu alur pertanyaan atau pemesanan utama, setelah ruang lingkup disepakati. Tanpa langganan atau perpanjangan otomatis.">Introductory price: USD $19 for up to 3 pages and one key enquiry or booking journey, subject to a confirmed scope. No subscription or automatic renewal.</p>
+  </div>
+  <div class="qa-art" aria-label="Mobile testing checklist">
+   <div class="qa-check"><span>✓</span><b data-en="Mobile layout & navigation" data-id="Tata letak & navigasi seluler">Mobile layout & navigation</b></div>
+   <div class="qa-check"><span>✓</span><b data-en="Forms & visitor journey" data-id="Formulir & alur pengunjung">Forms & visitor journey</b></div>
+   <div class="qa-check"><span>✓</span><b data-en="Evidence-backed bug notes" data-id="Catatan bug dengan bukti">Evidence-backed bug notes</b></div>
+   <div class="qa-check"><span>✓</span><b data-en="Retest after your fixes" data-id="Uji ulang setelah perbaikan">Retest after your fixes</b></div>
+  </div>
+ </section>
+ <section class="qa-section">
+  <p class="eyebrow" data-en="WHAT WE CHECK" data-id="YANG KAMI PERIKSA">WHAT WE CHECK</p>
+  <h2 data-en="One real journey, checked carefully." data-id="Satu alur nyata, diperiksa dengan teliti.">One real journey, checked carefully.</h2>
+  <div class="qa-grid">
+   <article class="qa-card"><span class="eyebrow">01</span><h3 data-en="Mobile experience" data-id="Pengalaman seluler">Mobile experience</h3><ul><li data-en="Android Chrome layout and horizontal overflow" data-id="Tata letak Android Chrome dan konten yang melebar">Android Chrome layout and horizontal overflow</li><li data-en="Menu, navigation, buttons and important links" data-id="Menu, navigasi, tombol, dan tautan penting">Menu, navigation, buttons and important links</li><li data-en="Readable content and tap targets" data-id="Konten yang mudah dibaca dan area sentuh">Readable content and tap targets</li></ul></article>
+   <article class="qa-card"><span class="eyebrow">02</span><h3 data-en="Forms & actions" data-id="Formulir & tindakan">Forms & actions</h3><ul><li data-en="Required fields and invalid input messages" data-id="Kolom wajib dan pesan input tidak valid">Required fields and invalid input messages</li><li data-en="Enquiry/booking flow and confirmation state" data-id="Alur pertanyaan/pemesanan dan konfirmasi">Enquiry/booking flow and confirmation state</li><li data-en="WhatsApp/email links and prepared message content" data-id="Tautan WhatsApp/email dan isi pesan">WhatsApp/email links and prepared message content</li></ul></article>
+   <article class="qa-card"><span class="eyebrow">03</span><h3 data-en="Reliability basics" data-id="Keandalan dasar">Reliability basics</h3><ul><li data-en="Language switch and form text" data-id="Pergantian bahasa dan teks formulir">Language switch and form text</li><li data-en="Repeat taps/retries and visible errors" data-id="Ketukan ulang/percobaan ulang dan pesan error">Repeat taps/retries and visible errors</li><li data-en="Retest of agreed fixes" data-id="Uji ulang perbaikan yang disepakati">Retest of agreed fixes</li></ul></article>
+  </div>
+ </section>
+ <section class="qa-section qa-columns">
+  <div>
+   <p class="eyebrow" data-en="WHAT YOU RECEIVE" data-id="YANG ANDA TERIMA">WHAT YOU RECEIVE</p>
+   <h2 data-en="A report your developer can act on." data-id="Laporan yang bisa langsung ditindaklanjuti developer.">A report your developer can act on.</h2>
+   <ul class="qa-list">
+    <li data-en="A concise test summary with pass, fail, blocked and not-tested labels." data-id="Ringkasan pengujian dengan status lulus, gagal, terhalang, dan belum diuji.">A concise test summary with pass, fail, blocked and not-tested labels.</li>
+    <li data-en="Bug steps, expected result, actual result and severity." data-id="Langkah reproduksi bug, hasil yang diharapkan, hasil aktual, dan tingkat keparahan.">Bug steps, expected result, actual result and severity.</li>
+    <li data-en="Screenshots or short screen recordings for agreed findings." data-id="Tangkapan layar atau rekaman singkat untuk temuan yang disepakati.">Screenshots or short screen recordings for agreed findings.</li>
+    <li data-en="One retest note after the developer reports the fix is ready." data-id="Satu catatan uji ulang setelah developer menyatakan perbaikan siap.">One retest note after the developer reports the fix is ready.</li>
+   </ul>
+  </div>
+  <div class="qa-card">
+   <p class="eyebrow" data-en="INTRODUCTORY PILOT" data-id="UJI COBA PERKENALAN">INTRODUCTORY PILOT</p>
+   <div class="qa-price">$19 <small>USD</small></div>
+   <h3 data-en="Up to 3 pages · 1 key flow" data-id="Maksimal 3 halaman · 1 alur utama">Up to 3 pages · 1 key flow</h3>
+   <p data-en="Includes one agreed Android Chrome test pass, an evidence-backed issue report and one retest of the reported fixes. Additional pages, browsers, devices or workflows are scoped separately." data-id="Termasuk satu putaran pengujian Android Chrome yang disepakati, laporan masalah dengan bukti, dan satu uji ulang perbaikan yang dilaporkan. Halaman, browser, perangkat, atau alur tambahan dibahas terpisah.">Includes one agreed Android Chrome test pass, an evidence-backed issue report and one retest of the reported fixes. Additional pages, browsers, devices or workflows are scoped separately.</p>
+   <p class="qa-note" data-en="This is an introductory offer set by Nexora, not a published market average. Final scope is confirmed before work starts." data-id="Ini adalah penawaran perkenalan dari Nexora, bukan rata-rata harga pasar yang dipublikasikan. Ruang lingkup akhir disepakati sebelum pekerjaan dimulai.">This is an introductory offer set by Nexora, not a published market average. Final scope is confirmed before work starts.</p>
+  </div>
+ </section>
+ <section class="qa-section qa-columns">
+  <div>
+   <p class="eyebrow" data-en="CURRENT COVERAGE" data-id="CAKUPAN SAAT INI">CURRENT COVERAGE</p>
+   <h2 data-en="Clear scope. Honest limits." data-id="Ruang lingkup jelas. Batasan yang jujur.">Clear scope. Honest limits.</h2>
+   <ul class="qa-list">
+    <li data-en="Current testing coverage: Android phone using Chrome, for the agreed site and journey." data-id="Cakupan saat ini: ponsel Android menggunakan Chrome, sesuai situs dan alur yang disepakati.">Current testing coverage: Android phone using Chrome, for the agreed site and journey.</li>
+    <li data-en="Not a penetration test, security audit, accessibility certification or SEO audit." data-id="Bukan penetration test, audit keamanan, sertifikasi aksesibilitas, atau audit SEO.">Not a penetration test, security audit, accessibility certification or SEO audit.</li>
+    <li data-en="iPhone, desktop and other browser coverage are not included unless separately agreed and available." data-id="Pengujian iPhone, desktop, dan browser lain tidak termasuk kecuali disepakati dan tersedia secara terpisah.">iPhone, desktop and other browser coverage are not included unless separately agreed and available.</li>
+    <li data-en="No guarantee that a website has no defects; the report describes only the agreed tests performed." data-id="Tidak ada jaminan bahwa situs bebas dari cacat; laporan hanya menjelaskan pengujian yang disepakati dan dilakukan.">No guarantee that a website has no defects; the report describes only the agreed tests performed.</li>
+   </ul>
+  </div>
+  <div>
+   <p class="eyebrow" data-en="PERMISSION & PRIVACY" data-id="IZIN & PRIVASI">PERMISSION & PRIVACY</p>
+   <h2 data-en="Your site. Your approval." data-id="Situs Anda. Persetujuan Anda.">Your site. Your approval.</h2>
+   <ul class="qa-list">
+    <li data-en="Testing starts only after the site owner or authorised agency gives written permission." data-id="Pengujian dimulai hanya setelah pemilik situs atau agensi yang berwenang memberi izin tertulis.">Testing starts only after the site owner or authorised agency gives written permission.</li>
+    <li data-en="Use a staging site where possible and test data approved by the client." data-id="Gunakan situs staging jika memungkinkan dan data uji yang disetujui klien.">Use a staging site where possible and test data approved by the client.</li>
+    <li data-en="Do not send real customer enquiries, make purchases or alter live records during testing." data-id="Jangan mengirim pertanyaan pelanggan sungguhan, melakukan pembelian, atau mengubah data aktif selama pengujian.">Do not send real customer enquiries, make purchases or alter live records during testing.</li>
+    <li data-en="Evidence is shared privately with the person who commissioned the test." data-id="Bukti dibagikan secara pribadi kepada pihak yang memesan pengujian.">Evidence is shared privately with the person who commissioned the test.</li>
+   </ul>
+  </div>
+ </section>
+ <section class="qa-section">
+  <p class="eyebrow" data-en="START WITH A SMALL PILOT" data-id="MULAI DENGAN UJI COBA KECIL">START WITH A SMALL PILOT</p>
+  <h2 data-en="Send the site and the journey you want checked." data-id="Kirim situs dan alur yang ingin diperiksa.">Send the site and the journey you want checked.</h2>
+  <p class="qa-lead" data-en="Email the website URL, the key pages or flow, whether a staging site is available, and written confirmation that testing is authorised. We will confirm the scope and timing before starting." data-id="Kirim URL situs, halaman atau alur utama, ketersediaan situs staging, serta konfirmasi tertulis bahwa pengujian diizinkan. Kami akan menyepakati ruang lingkup dan waktu sebelum mulai.">Email the website URL, the key pages or flow, whether a staging site is available, and written confirmation that testing is authorised. We will confirm the scope and timing before starting.</p>
+  <div class="qa-cta">
+   <a class="button primary" href="mailto:kitasupport21@gmail.com?subject=TapProof%20QA%20pilot" data-en="Email TapProof QA ↗" data-id="Email TapProof QA ↗">Email TapProof QA ↗</a>
+   <a class="text-link" href="tapproof-report-template.html" data-en="Open the blank report template ↗" data-id="Buka template laporan kosong ↗">Open the blank report template ↗</a>
+  </div>
+  <p class="qa-small">kitasupport21@gmail.com</p>
+ </section>
+</main>
+<footer><a class="brand" href="index.html"><span class="brand-mark">N</span><span>NEXORA</span></a><span>© <span id="year"></span> NEXORA · TAPPROOF QA</span><div class="footer-links"><a href="index.html">Nexora</a><a href="privacy.html" data-en="Privacy policy" data-id="Kebijakan privasi">Privacy policy</a><a href="terms.html" data-en="Terms" data-id="Ketentuan">Terms</a></div></footer>
+<script>
+const toggle=document.getElementById('langToggle');
+let lang=localStorage.getItem('nexora-language')==='id'?'id':'en';
+function applyLanguage(next){
+ lang=next;document.documentElement.lang=lang;localStorage.setItem('nexora-language',lang);
+ document.querySelectorAll('[data-en][data-id]').forEach(el=>el.textContent=el.dataset[lang]);
+ document.querySelectorAll('[data-en-html][data-id-html]').forEach(el=>el.innerHTML=el.dataset[lang+'Html']);
+ toggle.textContent=lang==='en'?'ID':'EN';
+ toggle.setAttribute('aria-label',lang==='en'?'Switch to Indonesian':'Switch to English');
+}
+toggle.addEventListener('click',()=>applyLanguage(lang==='en'?'id':'en'));
+applyLanguage(lang);document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body></html>
