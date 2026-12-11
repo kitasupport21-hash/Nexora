@@ -12,7 +12,7 @@ This document describes the currently deployed Cloudflare Worker and D1-backed f
 - Worker database binding: `DB`
 - Required secret bindings: `ADMIN_PASSWORD` and `SESSION_SECRET`
 
-The live Worker source and D1 schema were checked against the deployed Cloudflare resources on 2026-12-07. Never put secret values in this repository or in chat. Secret values cannot be read back from the dashboard/API.
+The live Worker source and D1 schema were checked against the deployed Cloudflare resources on 2026-12-11. Never put secret values in this repository or in chat. Secret values cannot be read back from the dashboard/API.
 
 ## API routes
 
@@ -64,7 +64,7 @@ The website's project cost guide is indicative only, not a fixed quote or delive
 
 ## Abuse controls and session security
 
-- Public enquiry submission is rate-limited to five submissions per IP per hour.
+- Public enquiry submission has no hourly per-IP submission cap. Each form submission sends a unique `request_id`; the D1 unique index on `enquiries.request_id` prevents duplicate records when the same request is retried. Genuine new submissions use a fresh ID and are accepted.
 - Project creation: no hourly submission cap; repeated retries with the same request ID return the original saved credentials instead of creating another project.
 - Project tracking: thirty per IP per hour.
 - Support ticket creation: five per IP per hour.
