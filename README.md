@@ -30,7 +30,7 @@ https://kitasupport21-hash.github.io/Nexora/
 4. The selected communication app opens with a prepared message. The visitor must review it and press Send; opening the app does not itself send the message.
 5. The enquiry can be reviewed in the private admin dashboard. The admin dashboard supports English and Indonesian.
 
-The API applies a basic per-IP limit of five valid enquiry submissions per hour. It stores a salted/secret-derived IP hash and removes older rate-limit entries during new submissions.
+Enquiry submissions do not have an hourly per-IP cap. Each browser form submission sends a unique request ID; a database unique index makes safe retries and repeated taps idempotent without blocking genuine new enquiries.
 
 ## Backend
 See [backend/README.md](backend/README.md) for Cloudflare Worker, D1 database, API and admin setup.
