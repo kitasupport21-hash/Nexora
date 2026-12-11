@@ -1,122 +1,116 @@
-const SESSION_SECONDS = 60 * 60 * 12;
-const COOKIE = "__Host-nexora_session";
+const ORIGIN="https://kitasupport21-hash.github.io",COOKIE="nexora_admin_session",TTL=43200;
+const HTML=`<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050511"><title>Nexora Admin Center</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1423;--panel:#142238;--line:#2b405d;--txt:#edf5ff;--muted:#97a9c2;--mint:#72e4d0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top left,#1b3550,transparent 38%),var(--bg);color:var(--txt);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--mint);outline-offset:2px}button:disabled{opacity:.6;cursor:wait}[hidden]{display:none!important}
+.login{min-height:100vh;display:grid;place-items:center;padding:20px}.login-card{width:min(100%,430px);padding:28px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#1a2c44,#101b2d);box-shadow:0 25px 70px #0006}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,#7cebd8,#79b7ff);color:#071522;font-weight:900;font-size:22px}.brand strong{font-size:18px}.eyebrow{font-size:11px;letter-spacing:1.6px;color:var(--mint);font-weight:800;text-transform:uppercase}
+.login h1{font-size:29px;margin:23px 0 5px}.muted{color:var(--muted)}label{display:block;color:var(--muted);font-size:12px;font-weight:700;margin:16px 0 7px}
+input,select,textarea{width:100%;min-width:0;background:#0b1728;color:var(--txt);border:1px solid #3a506d;border-radius:11px;padding:12px}textarea{min-height:90px;resize:vertical}input::placeholder,textarea::placeholder{color:#788ba6}
+.primary{background:linear-gradient(135deg,#76ead6,#80b9ff);color:#071522;border:0;border-radius:11px;padding:12px 16px;font-weight:800}.secondary{background:#1d3049;border:1px solid #405775;color:var(--txt);border-radius:11px;padding:10px 13px;font-weight:700}.danger{background:#422632;border:1px solid #754350;color:#ffc0c9;border-radius:11px;padding:10px 13px}.error{color:#ffabb6;min-height:20px}.good{color:var(--mint)}
+.layout{min-height:100vh;display:grid;grid-template-columns:238px minmax(0,1fr)}.sidebar{background:#0d192a;border-right:1px solid #263a54;padding:22px 15px;display:flex;flex-direction:column;gap:24px}.nav-title{font-size:10px;color:#7288a4;letter-spacing:1.5px;font-weight:800;padding:0 12px;text-transform:uppercase}
+.nav{display:grid;gap:6px}.nav button{width:100%;text-align:left;border:1px solid transparent;background:transparent;color:#b9c8dc;border-radius:11px;padding:11px 12px;font-weight:650}.nav button.active{color:#eafffb;background:#1b3b49;border-color:#2d5961}.nav button:hover{background:#182a42}.foot{margin-top:auto;border:1px solid var(--line);border-radius:13px;padding:13px;background:#14233a}.foot strong{display:block;font-size:13px}.foot span{font-size:11px;color:var(--muted)}
+main{min-width:0;padding:22px clamp(14px,3vw,36px) 40px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:18px;border-bottom:1px solid #263a53}.page-title{font-size:25px;font-weight:850}.actions{display:flex;align-items:center;gap:7px}.langs{display:flex;border:1px solid var(--line);border-radius:10px;padding:3px}.langs button{background:transparent;border:0;color:var(--muted);padding:7px 9px;border-radius:7px;font-size:12px;font-weight:800}.langs button.active{background:#24475a;color:#dffff8}.mobile-brand{display:none}
+.mobile-nav{display:none}.content{padding-top:22px}.intro{margin-bottom:18px}.intro h2{margin:0 0 4px;font-size:22px}.intro p{margin:0;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:17px 0 20px}.stat{padding:17px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#182a42,#121e30)}.stat-label{font-size:12px;color:var(--muted);font-weight:700}.stat-value{font-size:30px;font-weight:850;color:var(--mint);margin-top:7px}
+.panel,.record{border:1px solid var(--line);background:#142238;border-radius:16px;padding:16px;margin:12px 0;min-width:0}.panel h3{margin:0 0 12px;font-size:16px}.activity{display:grid;gap:8px}.activity-row{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;background:#1a2b42;border-radius:10px}.activity-row strong{color:var(--mint)}
+.toolbar{display:grid;grid-template-columns:minmax(150px,1.5fr) repeat(3,minmax(100px,1fr)) auto;gap:8px;margin:13px 0}.toolbar input,.toolbar select{font-size:13px;padding:10px}.records{display:grid;gap:11px}.record{margin:0;background:linear-gradient(145deg,#182a42,#121f32)}.record-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.record-title{font-weight:800;font-size:16px;overflow-wrap:anywhere}.meta{font-size:12px;color:var(--muted);margin:6px 0 10px;overflow-wrap:anywhere}.bodycopy{white-space:pre-wrap;overflow-wrap:anywhere;color:#d8e4f3}.controls{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:12px}.controls.simple{grid-template-columns:minmax(130px,190px) auto}
+.pill{font-size:11px;font-weight:750;border:1px solid #466078;border-radius:30px;padding:4px 9px;white-space:nowrap}.pill.good{color:#a8f4df;border-color:#367466}.pill.warn{color:#ffe0a1;border-color:#74603d}.pill.bad{color:#ffc0ca;border-color:#784654}
+.thread{display:grid;gap:8px;padding:12px;margin:12px 0;background:#0e1a2b;border-radius:12px}.message{background:#1d3049;border-left:3px solid #83b7ef;padding:8px 10px;border-radius:0 9px 9px 0}.message.admin{border-color:var(--mint)}.message small{display:block;color:var(--muted);margin-bottom:4px}.message p{white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.help-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.help-card{background:#172942;border:1px solid #354d6a;border-radius:15px;padding:14px;min-width:0}.help-card input,.help-card textarea{margin:6px 0}.help-card textarea{min-height:110px}.check{display:flex;align-items:center;gap:8px;font-size:13px;color:#cfdbeb}.check input{width:18px;height:18px}.empty{padding:28px 16px;text-align:center;border:1px dashed #3a536f;border-radius:13px;color:var(--muted)}.notice{font-size:12px;color:var(--mint);min-height:18px}
+@media(max-width:980px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.layout{display:block}.sidebar{display:none}main{padding:13px 12px 28px}.top{padding-bottom:12px}.mobile-brand{display:flex;align-items:center;gap:8px}.mobile-brand .logo{width:34px;height:34px;font-size:17px}.mobile-brand strong{font-size:15px}.page-title{font-size:18px}.mobile-nav{display:flex;gap:6px;overflow-x:auto;padding:11px 0}.mobile-nav button{flex:0 0 auto;white-space:nowrap;border:1px solid transparent;background:transparent;color:#b9c8dc;border-radius:10px;padding:8px 10px;font-size:12px}.mobile-nav button.active{background:#1b3b49;border-color:#2d5961;color:#eafffb}.content{padding-top:10px}.help-grid{grid-template-columns:1fr}}
+@media(max-width:460px){.actions{gap:4px}.actions .secondary{font-size:11px;padding:8px}.stats{gap:8px}.stat{padding:12px}.stat-value{font-size:25px}.toolbar{grid-template-columns:1fr 1fr}.toolbar .search{grid-column:1/-1}.record-head{flex-direction:column}.controls,.controls.simple{grid-template-columns:1fr}.record{padding:13px}.login-card{padding:22px}}
 
-function json(data, status = 200, headers = {}) {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...headers }
-  });
-}
-function base64url(bytes) {
-  let binary = "";
-  for (const b of bytes) binary += String.fromCharCode(b);
-  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
-}
-function fromBase64url(value) {
-  const padded = value.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((value.length + 3) % 4);
-  return Uint8Array.from(atob(padded), c => c.charCodeAt(0));
-}
-async function sign(value, secret) {
-  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-  return base64url(new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(value))));
-}
-async function makeSession(secret) {
-  const payload = base64url(new TextEncoder().encode(JSON.stringify({ exp: Math.floor(Date.now()/1000) + SESSION_SECONDS })));
-  return payload + "." + await sign(payload, secret);
-}
-async function validSession(request, secret) {
-  const cookie = request.headers.get("Cookie") || "";
-  const match = cookie.split(";").map(x => x.trim()).find(x => x.startsWith(COOKIE + "="));
-  if (!match) return false;
-  const token = match.slice(COOKIE.length + 1);
-  const parts = token.split(".");
-  if (parts.length !== 2) return false;
-  const expected = await sign(parts[0], secret);
-  if (expected.length !== parts[1].length) return false;
-  let diff = 0;
-  for (let i=0; i<expected.length; i++) diff |= expected.charCodeAt(i) ^ parts[1].charCodeAt(i);
-  if (diff !== 0) return false;
-  try { return JSON.parse(new TextDecoder().decode(fromBase64url(parts[0]))).exp > Math.floor(Date.now()/1000); }
-  catch { return false; }
-}
-function cookie(value, maxAge) {
-  return `${COOKIE}=${value}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${maxAge}`;
-}
-function sameOrigin(request, env) {
-  const origin = request.headers.get("Origin");
-  return !origin || origin === env.ALLOWED_ORIGIN;
-}
-async function readBody(request) {
-  const text = await request.text();
-  if (text.length > 16000) throw new Error("Request too large");
-  return JSON.parse(text);
-}
-function clean(value, max) { return String(value || "").trim().slice(0, max); }
+/* Mobile viewport and overflow correction */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+#app,.layout,main,.content,.tab,.help-grid,.help-card{width:100%;max-width:100%;min-width:0}
+@media(max-width:720px){.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;min-width:0}.top>div:nth-child(2){min-width:0;flex:1 1 150px}.mobile-brand{display:none}.actions{max-width:100%;flex-wrap:wrap}.mobile-nav{width:100%;max-width:100%;min-width:0}.content{overflow-x:hidden}.record,.panel,.stat{max-width:100%;min-width:0}}
+@media(max-width:460px){main{padding-left:12px;padding-right:12px}.top{gap:8px}.actions{width:100%;justify-content:flex-start}.help-grid{grid-template-columns:minmax(0,1fr)}}
 
-export default {
-  async fetch(request, env) {
-    const url = new URL(request.url);
-    if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: { "Allow": "GET, POST, PATCH, OPTIONS" } });
-    if (!url.pathname.startsWith("/api/")) return json({ error: "Not found" }, 404);
-    if (!env.DB || !env.ADMIN_PASSWORD || !env.SESSION_SECRET || !env.ALLOWED_ORIGIN) return json({ error: "Backend is not configured" }, 503);
+/* Nexora Admin — matching light visual identity */
+:root{color-scheme:light;--bg:#f4f7f4;--panel:#fff;--line:#d8e3dc;--txt:#172923;--muted:#5f7069;--mint:#087b6d}
+body{background:radial-gradient(ellipse at top left,rgba(8,123,109,.09),transparent 38%),#f4f7f4!important;color:#172923!important}
+.sidebar{background:#eaf1ed!important;border-right-color:#d8e3dc!important}
+.nav-title{color:#718079!important}
+.nav button{color:#4a5b54!important}
+.nav button.active{color:#075e53!important;background:#d8eee6!important;border-color:#a8d5c7!important}
+.nav button:hover{background:#f5faf7!important}
+.foot,.login-card{background:#fff!important;border-color:#d8e3dc!important;box-shadow:0 16px 42px rgba(31,62,48,.09)!important}
+.foot strong,.brand strong,.login h1,.page-title,.intro h2,.panel h3,.record-title{color:#172923!important}
+.foot span,.muted,.intro p,.meta{color:#5f7069!important}
+.eyebrow{color:#087b6d!important}
+.logo{background:linear-gradient(135deg,#78d5c3,#8aa2f0)!important;color:#12352d!important}
+.top{border-bottom-color:#d8e3dc!important}
+main{background:transparent!important}
+.stat,.panel,.record,.help-card{background:#fff!important;border-color:#d8e3dc!important;box-shadow:0 9px 28px rgba(31,62,48,.06)!important}
+.stat-label{color:#64756d!important}.stat-value{color:#087b6d!important}
+.activity-row{background:#f1f7f3!important;color:#294238!important}
+.activity-row strong,.good,.notice{color:#087b6d!important}
+input,select,textarea{background:#fbfdfb!important;color:#172923!important;border-color:#d1ded5!important}
+input::placeholder,textarea::placeholder{color:#899790!important}
+input:focus,select:focus,textarea:focus{border-color:#087b6d!important;outline-color:#087b6d!important}
+label{color:#4b6257!important}
+.primary{background:#087b6d!important;color:#fff!important}.secondary{background:#fff!important;color:#087b6d!important;border-color:#b9d7cc!important}.danger{background:#fff3f2!important;color:#a43e3e!important;border-color:#e6bdb8!important}
+.pill{color:#53685e!important;border-color:#cadbd1!important}.pill.good{color:#087b6d!important;border-color:#a9d9c9!important;background:#eaf7f1!important}.pill.warn{color:#946718!important;border-color:#e7d3a6!important;background:#fff9e9!important}.pill.bad{color:#a43e3e!important;border-color:#e6bdb8!important;background:#fff3f2!important}
+.thread{background:#f2f7f4!important}.message{background:#eaf1f6!important;color:#233b4a!important}.message.admin{background:#e4f5ed!important;color:#24483b!important}.message small{color:#607169!important}.message p,.bodycopy{color:#294238!important}
+.help-card{background:#fff!important}.check{color:#40574c!important}.empty{border-color:#cbdad1!important;color:#687970!important}
+.actions .secondary,.langs{border-color:#d2dfd7!important}.langs button{color:#63736c!important}.langs button.active{background:#dcefe7!important;color:#087b6d!important}
+.mobile-nav{background:transparent!important}.mobile-nav button{color:#52645c!important}.mobile-nav button.active{background:#dcefe7!important;border-color:#b5d9cc!important;color:#075e53!important}
+.error{color:#b4424b!important}
+@media(max-width:720px){.sidebar{background:#eaf1ed!important}.mobile-nav{border-bottom:1px solid #d8e3dc!important}}
 
-    try {
-      if (request.method !== "GET" && !sameOrigin(request, env)) return json({ error: "Origin not allowed" }, 403);
+/* NEXORA Admin — reference neon palette, colors only */
+:root{color-scheme:dark;--bg:#050511;--panel:#101329;--line:#343052;--txt:#f7f6ff;--muted:#a7abc5;--mint:#bd35ff}
+html,body{background-color:#050511!important;color:#f7f6ff!important}
+body{background-image:radial-gradient(ellipse at top left,rgba(125,25,255,.16),transparent 38%),radial-gradient(ellipse at 88% 24%,rgba(0,140,255,.12),transparent 36%),linear-gradient(145deg,#050511,#0b1025)!important}
+.login-card,.panel,.record,.stat,.help-card,.foot{background:linear-gradient(145deg,#151630,#0c1229)!important;border-color:#3d315f!important;color:#f7f6ff!important;box-shadow:0 15px 38px rgba(0,0,0,.28)!important}
+.sidebar{background:#080817!important;border-right-color:#39305c!important}
+.nav-title,.muted,.foot span,.stat-label,.meta,label,.intro p{color:#a7abc5!important}
+.nav button{color:#d6d2ee!important}
+.nav button.active,.mobile-nav button.active{color:#fff!important;background:linear-gradient(110deg,rgba(139,32,255,.32),rgba(18,143,255,.18))!important;border-color:#8c42c9!important}
+.nav button:hover,.mobile-nav button:hover{background:rgba(161,46,255,.16)!important}
+.brand strong,.login h1,.page-title,.intro h2,.panel h3,.record-title{color:#f7f5ff!important}
+.eyebrow,.stat-value,.activity-row strong,.good,.notice{color:#d36cff!important}
+.logo{background:linear-gradient(135deg,#8b2cff,#12a8ff)!important;color:#fff!important}
+.top{border-bottom-color:#39305c!important}
+.activity-row,.thread{background:#0b1026!important;color:#eeeaff!important}
+input,select,textarea{background:#090d20!important;color:#f7f5ff!important;border-color:#423767!important}
+input::placeholder,textarea::placeholder{color:#8f93b2!important}
+input:focus,select:focus,textarea:focus{border-color:#c044ff!important;outline-color:#c044ff!important;box-shadow:0 0 0 3px rgba(188,53,255,.13)!important}
+.primary{background:linear-gradient(110deg,#8b20ff,#d000ff 52%,#128fff)!important;color:#fff!important}
+.secondary,.langs{background:#171431!important;color:#e5c6ff!important;border-color:#5a3d7a!important}
+.langs button{color:#c7b8df!important}.langs button.active{background:#39205e!important;color:#fff!important}
+.danger{background:#482136!important;color:#ffb3cf!important;border-color:#85405f!important}
+.pill{color:#d6d2ee!important;border-color:#5a4b7d!important}
+.pill.good{color:#b8ffe7!important;border-color:#367466!important;background:#12382f!important}
+.pill.warn{color:#ffe0a1!important;border-color:#74603d!important;background:#3a2d17!important}
+.pill.bad{color:#ffc0ca!important;border-color:#784654!important;background:#40202c!important}
+.message{background:#1b2142!important;border-left-color:#168fff!important;color:#e7e4ff!important}
+.message.admin{border-left-color:#bd35ff!important;background:#21163e!important}
+.message small,.empty{color:#a7abc5!important}
+.empty{border-color:#514078!important}
+.error{color:#ff9db4!important}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline-color:#d36cff!important}
+@media(max-width:720px){.mobile-nav{background:#080817!important;border-bottom:1px solid #39305c!important}.mobile-nav button{color:#d6d2ee!important}}
+</style></head><body>
+<div id="login" class="login"><section class="login-card"><div class="brand"><div class="logo">N</div><div><strong>Nexora</strong><div class="eyebrow">Admin Center</div></div></div><h1 id="loginTitle">Welcome back</h1><p class="muted" id="loginSub">Sign in to manage clients and projects.</p><form id="loginForm"><label id="passwordLabel" for="password">Admin password</label><input id="password" type="password" autocomplete="current-password" placeholder="Enter admin password" required><button id="loginButton" class="primary" style="width:100%;margin-top:15px">Sign in securely</button></form><p id="loginError" class="error" role="alert"></p><p class="muted" id="loginFoot">Private workspace · Admin access only</p></section></div>
+<div id="app" hidden><div class="layout"><aside class="sidebar"><div class="brand"><div class="logo">N</div><div><strong>Nexora</strong><div class="eyebrow">Admin Center</div></div></div><div><div class="nav-title" id="workspaceLabel">Workspace</div><nav class="nav" id="sideNav"><button data-tab="overview" class="active">▦ &nbsp; Overview</button><button data-tab="enquiries">✉ &nbsp; Enquiries</button><button data-tab="projects">◫ &nbsp; Projects</button><button data-tab="support">◌ &nbsp; Support</button><button data-tab="reviews">★ &nbsp; Reviews</button><button data-tab="help">▤ &nbsp; Help Center</button></nav></div><div class="foot"><strong>Nexora Digital Studio</strong><span id="secureText">Secure workspace · EN / ID</span></div></aside>
+<main><header class="top"><div class="mobile-brand"><div class="logo">N</div><strong>Nexora</strong></div><div><div class="eyebrow">NEXORA / MANAGEMENT</div><div id="pageTitle" class="page-title">Overview</div></div><div class="actions"><div class="langs"><button id="enBtn" class="active">EN</button><button id="idBtn">ID</button></div><button id="refreshBtn" class="secondary">↻ <span id="refreshText">Refresh</span></button><button id="logoutBtn" class="secondary"><span id="logoutText">Logout</span></button></div></header>
+<nav class="mobile-nav" id="mobileNav"><button data-tab="overview" class="active">▦ Overview</button><button data-tab="enquiries">✉ Enquiries</button><button data-tab="projects">◫ Projects</button><button data-tab="support">◌ Support</button><button data-tab="reviews">★ Reviews</button><button data-tab="help">▤ Help</button></nav>
+<div class="content"><section id="overview" class="tab"><div class="intro"><div class="eyebrow" id="overviewEyebrow">YOUR BUSINESS AT A GLANCE</div><h2 id="overviewHeading">Welcome to your workspace</h2><p id="overviewSub">A clear view of your Nexora activity.</p></div><div id="stats" class="stats"></div><div class="panel"><h3 id="activityTitle">Recent activity · 30 days</h3><div id="activity" class="activity"></div></div><div class="panel"><h3 id="quickTitle">Quick access</h3><div class="mobile-nav" style="display:flex;flex-wrap:wrap"><button data-tab="enquiries" id="quickEnq">Open enquiries</button><button data-tab="projects" id="quickProj">Open projects</button><button data-tab="support" id="quickSupp">Open support</button><button data-tab="help" id="quickHelp">Edit Help Center</button></div></div></section>
+<section id="enquiries" class="tab" hidden><div class="intro"><h2 id="enqTitle">Client enquiries</h2><p id="enqSub">Read incoming requests and update their status.</p></div><div id="enqToolbar" class="toolbar"></div><div id="enqItems" class="records"></div></section>
+<section id="projects" class="tab" hidden><div class="intro"><h2 id="projTitle">Project requests</h2><p id="projSub">Review details, add an internal note and update progress.</p></div><div id="projToolbar" class="toolbar"></div><div id="projItems" class="records"></div></section>
+<section id="support" class="tab" hidden><div class="intro"><h2 id="suppTitle">Customer support</h2><p id="suppSub">Read conversations, reply and manage ticket status.</p></div><div id="suppToolbar" class="toolbar"></div><div id="suppItems" class="records"></div></section>
+<section id="reviews" class="tab" hidden><div class="intro"><h2 id="revTitle">Customer reviews</h2><p id="revSub">Approve suitable reviews before publishing.</p></div><div id="revToolbar" class="toolbar"></div><div id="revItems" class="records"></div></section>
+<section id="help" class="tab" hidden><div class="intro"><h2 id="helpTitle">Help Center editor</h2><p id="helpSub">Edit English and Indonesian articles.</p></div><div id="helpItems" class="help-grid"></div></section><p id="globalError" class="error" role="alert"></p></div></main></div></div>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)},lang=(function(){try{return localStorage.getItem("nexora-admin-language")}catch(e){return null}})()==="id"?"id":"en",active="overview",busy=false;
+var T={
+en:{overview:"Overview",enquiries:"Enquiries",projects:"Projects",support:"Support",reviews:"Reviews",help:"Help Center",workspace:"Workspace",secure:"Secure workspace · EN / ID",refresh:"Refresh",logout:"Logout",loginTitle:"Welcome back",loginSub:"Sign in to manage clients and projects.",password:"Admin password",passwordPlaceholder:"Enter admin password",signIn:"Sign in securely",loginFoot:"Private workspace · Admin access only",checking:"Checking access…",loginFail:"Login failed. Check the password and try again.",sessionFail:"Login session was not saved. Refresh and try again.",eyebrow:"YOUR BUSINESS AT A GLANCE",welcome:"Welcome to your workspace",overviewSub:"A clear view of your Nexora activity.",activity:"Recent activity · 30 days",quick:"Quick access",openEnq:"Open enquiries",openProj:"Open projects",openSupp:"Open support",openHelp:"Edit Help Center",enqTitle:"Client enquiries",enqSub:"Read incoming requests and update their status.",projTitle:"Project requests",projSub:"Review details, add an internal note and update progress.",suppTitle:"Customer support",suppSub:"Read conversations, reply and manage ticket status.",revTitle:"Customer reviews",revSub:"Approve suitable reviews before publishing.",helpTitle:"Help Center editor",helpSub:"Edit English and Indonesian articles.",search:"Search records…",all:"All statuses",from:"From date",to:"To date",export:"Export CSV",none:"No records yet",noMatch:"No records match these filters.",email:"Email",received:"Received",country:"Country",type:"Project type",budget:"Budget",timeline:"Timeline",note:"Internal note — admin only",save:"Save changes",saved:"Saved",saving:"Saving…",reply:"Write a reply to customer…",send:"Send reply",thread:"Conversation",customer:"Customer",admin:"Nexora Support",replyRequired:"Write a message first.",approve:"Approve",reject:"Reject",category:"Category",titleEn:"English title",titleId:"Indonesian title",bodyEn:"English article content",bodyId:"Indonesian article content",published:"Published on website",saveArticle:"Save article",updated:"Article updated",completeBoth:"Complete both language versions before saving.",noActivity:"No activity recorded.",total:"Total records",logoutConfirm:"Log out of Nexora Admin?",logoutFail:"Logout failed. Please retry.",exportEmpty:"No records to export.",loadingFail:"Could not load data."},
+id:{overview:"Ringkasan",enquiries:"Pertanyaan",projects:"Proyek",support:"Dukungan",reviews:"Ulasan",help:"Pusat Bantuan",workspace:"Ruang kerja",secure:"Ruang kerja aman · EN / ID",refresh:"Muat ulang",logout:"Keluar",loginTitle:"Selamat datang kembali",loginSub:"Masuk untuk mengelola pelanggan dan proyek.",password:"Kata sandi admin",passwordPlaceholder:"Masukkan kata sandi admin",signIn:"Masuk dengan aman",loginFoot:"Ruang privat · Khusus admin",checking:"Memeriksa akses…",loginFail:"Login gagal. Periksa kata sandi dan coba lagi.",sessionFail:"Sesi login tidak tersimpan. Muat ulang dan coba lagi.",eyebrow:"RINGKASAN BISNIS ANDA",welcome:"Selamat datang di ruang kerja",overviewSub:"Ringkasan aktivitas Nexora Anda.",activity:"Aktivitas terbaru · 30 hari",quick:"Akses cepat",openEnq:"Buka pertanyaan",openProj:"Buka proyek",openSupp:"Buka dukungan",openHelp:"Edit Pusat Bantuan",enqTitle:"Pertanyaan pelanggan",enqSub:"Baca permintaan masuk dan perbarui statusnya.",projTitle:"Permintaan proyek",projSub:"Tinjau detail, tambah catatan internal, dan perbarui progres.",suppTitle:"Dukungan pelanggan",suppSub:"Baca percakapan, balas, dan kelola status tiket.",revTitle:"Ulasan pelanggan",revSub:"Setujui ulasan yang sesuai sebelum dipublikasikan.",helpTitle:"Editor Pusat Bantuan",helpSub:"Edit artikel bahasa Inggris dan Indonesia.",search:"Cari data…",all:"Semua status",from:"Dari tanggal",to:"Sampai tanggal",export:"Ekspor CSV",none:"Belum ada data",noMatch:"Tidak ada data yang cocok dengan filter.",email:"Email",received:"Diterima",country:"Negara",type:"Jenis proyek",budget:"Anggaran",timeline:"Jadwal",note:"Catatan internal — hanya admin",save:"Simpan perubahan",saved:"Tersimpan",saving:"Menyimpan…",reply:"Tulis balasan untuk pelanggan…",send:"Kirim balasan",thread:"Percakapan",customer:"Pelanggan",admin:"Dukungan Nexora",replyRequired:"Tulis pesan terlebih dahulu.",approve:"Setujui",reject:"Tolak",category:"Kategori",titleEn:"Judul bahasa Inggris",titleId:"Judul bahasa Indonesia",bodyE
 
-      if (url.pathname === "/api/health" && request.method === "GET") {
-        return json({ ok: true, service: "Nexora enquiry backend" });
-      }
-
-      if (url.pathname === "/api/enquiries" && request.method === "POST") {
-        const body = await readBody(request);
-        if (clean(body.website, 200)) return json({ ok: true }, 202); // honeypot
-        const name = clean(body.name, 80);
-        const email = clean(body.email, 120);
-        const service = clean(body.service, 80);
-        const details = clean(body.details, 1500);
-        if (!name || !email || !service || !details || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-          return json({ error: "Please provide valid enquiry details." }, 400);
-        }
-        const result = await env.DB.prepare(
-          "INSERT INTO enquiries (name,email,service,details,status,created_at) VALUES (?,?,?,?, 'New', datetime('now'))"
-        ).bind(name, email, service, details).run();
-        return json({ ok: true, id: result.meta.last_row_id }, 201);
-      }
-
-      if (url.pathname === "/api/login" && request.method === "POST") {
-        const body = await readBody(request);
-        const password = clean(body.password, 256);
-        if (password !== env.ADMIN_PASSWORD) return json({ error: "Incorrect password." }, 401);
-        const session = await makeSession(env.SESSION_SECRET);
-        return json({ ok: true }, 200, { "Set-Cookie": cookie(session, SESSION_SECONDS) });
-      }
-
-      if (url.pathname === "/api/logout" && request.method === "POST") {
-        return json({ ok: true }, 200, { "Set-Cookie": cookie("", 0) });
-      }
-
-      if (!await validSession(request, env.SESSION_SECRET)) return json({ error: "Please log in." }, 401);
-
-      if (url.pathname === "/api/enquiries" && request.method === "GET") {
-        const result = await env.DB.prepare(
-          "SELECT id,name,email,service,details,status,created_at FROM enquiries ORDER BY id DESC LIMIT 200"
-        ).all();
-        return json({ enquiries: result.results || [] });
-      }
-
-      const match = url.pathname.match(/^\/api\/enquiries\/(\d+)$/);
-      if (match && request.method === "PATCH") {
-        const body = await readBody(request);
-        const status = clean(body.status, 30);
-        if (!["New", "In Progress", "Completed"].includes(status)) return json({ error: "Invalid status." }, 400);
-        const result = await env.DB.prepare("UPDATE enquiries SET status=? WHERE id=?").bind(status, Number(match[1])).run();
-        if (!result.meta.changes) return json({ error: "Enquiry not found." }, 404);
-        return json({ ok: true });
-      }
-
-      return json({ error: "Not found" }, 404);
-    } catch (error) {
-      return json({ error: error.message === "Request too large" ? error.message : "Server error." }, error.message === "Request too large" ? 413 : 500);
-    }
-  }
-};
+--- TRUNCATED ---
+Response was ~18,673 tokens (limit: 6,000). Use more specific queries to reduce response size.
